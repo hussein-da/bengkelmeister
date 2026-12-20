@@ -19,11 +19,11 @@ The packaging machine VM-200 is our own model, built from basic shapes. Screensh
 
 | Asset | Source | License | Use |
 | --- | --- | --- | --- |
-| Inter | [Rasmus Andersson](https://rsms.me/inter/) | [SIL Open Font License 1.1](src/assets/fonts/Inter-LICENSE.txt) | Font of the app |
+| Inter | [Rasmus Andersson](https://rsms.me/inter/) | [SIL Open Font License 1.1](../app/src/assets/fonts/Inter-LICENSE.txt) | Font of the app |
 | Map data and tiles | [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | ODbL | Map of nearby partners, attribution visible in the app |
-| Controller and hand models | [webxr-input-profiles](https://github.com/immersive-web/webxr-input-profiles) | [MIT](public/models/xr/LICENSE.md) | VR training, served locally |
+| Controller and hand models | [webxr-input-profiles](https://github.com/immersive-web/webxr-input-profiles) | [MIT](../app/public/models/xr/LICENSE.md) | VR training, served locally |
 | Voice announcements | Generated with [ElevenLabs](https://elevenlabs.io), model `eleven_multilingual_v2` | Terms of ElevenLabs, not covered by the MIT license | Steps read aloud in three languages |
 
 ## Libraries
 
-React, Three.js, React Three Fiber, i18next, Leaflet, jsQR, qrcode, idb, Lucide, Workbox and others, all under permissive open source licenses. The full list is in [package.json](package.json).
+React, Three.js, React Three Fiber, i18next, Leaflet, jsQR, qrcode, idb, Lucide, Workbox and others, all under permissive open source licenses. The full list is in [package.json](../app/package.json).

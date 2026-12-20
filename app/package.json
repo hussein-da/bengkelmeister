@@ -6,7 +6,8 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hussein-da/bengkelmeister.git"
+    "url": "git+https://github.com/hussein-da/bengkelmeister.git",
+    "directory": "app"
   },
   "type": "module",
   "engines": {

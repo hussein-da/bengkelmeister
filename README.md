@@ -32,7 +32,9 @@
 </p>
 
 <p align="center">
-  <img src=".github/assets/demo.gif" width="300" alt="A technician scans the nameplate of a machine, secures the mains plug in the 3D guide, completes the step and opens the certificate">
+  <img src=".github/assets/screenshots/technician-home.webp" width="255" alt="Start page of the technician with the button Scan machine">
+  <img src=".github/assets/demo.gif" width="255" alt="A technician scans the nameplate of a machine, secures the mains plug in the 3D guide, completes the step and opens the certificate">
+  <img src=".github/assets/screenshots/master-overview.webp" width="255" alt="Overview of the master with inspections, calls and recordings">
 </p>
 
 ## Why
@@ -134,16 +136,18 @@ No headset at hand? The same training runs with a mouse or a finger.
 
 ## Getting started
 
-You need Node.js 26 (see [.nvmrc](.nvmrc)).
+You need Node.js 26 (see [app/.nvmrc](app/.nvmrc)).
 
 ```bash
 git clone https://github.com/hussein-da/bengkelmeister.git
-cd bengkelmeister
+cd bengkelmeister/app
 npm ci
 npm run dev
 ```
 
 Open https://localhost:5173 and accept the self-signed certificate. WebXR needs HTTPS, so a headset in the same network can use the network address that the server prints.
+
+Run these commands in `app/` as well:
 
 ```bash
 npm test         # run all tests
@@ -151,23 +155,26 @@ npm run build    # type check, app and server build
 npm start        # serve the build on http://localhost:3000
 ```
 
-No environment variables are needed for local use. Options for the server are listed in [.env.example](.env.example).
+No environment variables are needed for local use. Options for the server are listed in [app/.env.example](app/.env.example).
 
 ### Project structure
 
 ```text
-├── src/
-│   ├── screens/      pages of the four roles
-│   ├── components/   shared interface parts
-│   ├── scene/        3D machines, guides and VR training
-│   ├── lib/          rules and logic, with tests
-│   ├── data/         machines, guides and learning modules
-│   ├── state/        settings, sessions, offline storage
-│   └── i18n/         texts in English, Indonesian and German
-├── server/           production server and live relay
-├── content/          source texts and model recipes per machine
-├── public/           3D models, voice files and icons
-└── scripts/          content pipeline and checks
+├── app/
+│   ├── src/
+│   │   ├── screens/      pages of the four roles
+│   │   ├── components/   shared interface parts
+│   │   ├── scene/        3D machines, guides and VR training
+│   │   ├── lib/          rules and logic, with tests
+│   │   ├── data/         machines, guides and learning modules
+│   │   ├── state/        settings, sessions, offline storage
+│   │   └── i18n/         texts in English, Indonesian and German
+│   ├── server/           production server and live relay
+│   ├── content/          source texts and model recipes per machine
+│   ├── public/           3D models, voice files and icons
+│   └── scripts/          content pipeline and checks
+├── docs/                 credits and release notes
+└── .github/              CI, contribution guide, security policy, images
 ```
 
 ### Live demo
@@ -187,12 +194,12 @@ A hosted version is available for reviewers on request.
 Supervised by Prof. Dr. Jan M. Pawlowski. Created in the course Global Information and Knowledge Management (GIKM), a Collaborative Online International Learning (COIL) project of Hochschule Ruhr West and Telkom University, winter semester 2026/27.
 
 > [!NOTE]
-> Student project. Manufacturers, machines and serial numbers are invented; no real brands are shown. The [release notes](RELEASE_NOTES.md) list the known limits of the prototype.
+> Student project. Manufacturers, machines and serial numbers are invented; no real brands are shown. The [release notes](docs/RELEASE_NOTES.md) list the known limits of the prototype.
 
 ## Credits
 
-The 3D models, the font, the map data and the voice announcements come from third parties. Authors, links, licenses and changes are listed in [CREDITS.md](CREDITS.md).
+The 3D models, the font, the map data and the voice announcements come from third parties. Authors, links, licenses and changes are listed in [CREDITS.md](docs/CREDITS.md).
 
 ## License
 
-The source code is released under the [MIT License](LICENSE). Third-party assets keep the licenses named in [CREDITS.md](CREDITS.md).
+The source code is released under the [MIT License](LICENSE). Third-party assets keep the licenses named in [CREDITS.md](docs/CREDITS.md).

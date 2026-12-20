@@ -15,18 +15,18 @@ dev-dist/
 *.key
 
 # Results written by the local server (DATA_DIR)
-/data/
+/app/data/
 
 # Internal material that stays out of the public repository
-/docs/
-/lernen/
+CLAUDE.md
+lernen/
 
 # Raw scans, photos and videos. Only the reduced assets in public/ are committed
-/content/raw/
-/content/*/scan/
-/content/*/photos/
-/content/*/video/
-/public/models/test-*.glb
+/app/content/raw/
+/app/content/*/scan/
+/app/content/*/photos/
+/app/content/*/video/
+/app/public/models/test-*.glb
 
 # Editors and operating systems
 .DS_Store
