@@ -1,0 +1,58 @@
+{
+  "_hinweis": "Rezept f\u00fcr scripts/split-model.mjs. Die Roh-Datei liegt nicht im Repo (prototype/content/raw/ ist ignoriert). Einheit des Modells ist cm, daher scale 0.015 (= 1,5-fach lebensgro\u00df). Der Netzstecker ist kein Teil des Modells (Grundformen in der Szene). retouch \u00fcbermalt die Markenschriftz\u00fcge auf der Farbtextur.",
+  "source": "content/raw/generator-lp/generator_lp.glb",
+  "rotateY": 0,
+  "scale": 0.015,
+  "at": {
+    "x": 0,
+    "z": 0
+  },
+  "retouch": [
+    {
+      "texture": 0,
+      "regions": [
+        [
+          1890,
+          1295,
+          530,
+          130,
+          "#2b2a28"
+        ],
+        [
+          2390,
+          1275,
+          585,
+          205,
+          "#2b2a28"
+        ],
+        [
+          350,
+          1695,
+          335,
+          105,
+          "#262524"
+        ]
+      ]
+    }
+  ],
+  "parts": {
+    "battery": [
+      "^(battery|batteryCap)_LP_default_0$"
+    ],
+    "strap": [
+      "^(strapBattery|batteryStrapConnection)_LP_default_0$"
+    ],
+    "cable": [
+      "^powerLine_LP_default_0$"
+    ],
+    "pull-start": [
+      "^pullStart_LP_default_0$"
+    ],
+    "cover": [
+      "^(top|gasCap)_LP_default_0$"
+    ],
+    "panel": [
+      "^(outputPannel|powerPlug01|powerPlug02|powerPlug03|plug02|plug03|switch01|switch03|frame01|frame02|dial|innerPannel)_LP_default_0$"
+    ]
+  }
+}

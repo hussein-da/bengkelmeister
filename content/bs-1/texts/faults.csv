@@ -1,0 +1,4 @@
+symptom_id,symptom_en,symptom_de,cause,what_the_mechanic_does,step
+Sabuk berdecit saat mesin jalan,Belt squeals while the machine runs,Riemen quietscht im Betrieb,Belt worn or loose,Replace the drive belt,5
+Motor berputar tetapi gulungan tidak bergerak,Motor runs but the coil does not turn,"Motor läuft, aber der Coil bewegt sich nicht",Belt broken,Replace the drive belt,5
+Lembaran masuk tidak lurus,Sheet feeds in crooked,Blech läuft schief ein,Belt slipping on one side,Replace the drive belt,7

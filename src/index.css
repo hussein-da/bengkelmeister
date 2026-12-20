@@ -1,0 +1,2526 @@
+@import 'tailwindcss';
+
+/* die rollen-app ist für das handy gebaut und steht am pc in einem handyrahmen (höchstens 480 px). breakpoints richten
+   sich nach dem fenster, deshalb gelten sm, md und lg im rahmen nie: dort bleibt immer das handy-layout */
+@custom-variant sm {
+  @media (width >= 40rem) {
+    &:not(.shell-phone *) {
+      @slot;
+    }
+  }
+}
+@custom-variant md {
+  @media (width >= 48rem) {
+    &:not(.shell-phone *) {
+      @slot;
+    }
+  }
+}
+@custom-variant lg {
+  @media (width >= 64rem) {
+    &:not(.shell-phone *) {
+      @slot;
+    }
+  }
+}
+
+/* schrift: inter als variable schrift, lokal im build (offline, csp ohne fremde quellen). ofl-lizenz liegt daneben */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('./assets/fonts/inter-latin-wght.woff2') format('woff2-variations');
+}
+
+/* designsystem „kurzer weg“: alle farben, schatten, radien und zeiten als tokens. farben nie direkt in bildschirmen.
+   ruhiges tiefblau als marke, neutraltöne mit leichtem blaustich, signalfarben nur mit fester bedeutung (iso 3864):
+   rot gefahr, gelb warnung, blau hinweis, grün erledigt. der hersteller tauscht nur brand, brand-ink und brand-soft */
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --color-canvas: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-ink: #0b1324;
+  --color-ink-soft: #55606f;
+  --color-line: #e3e8ef;
+  --color-header: #0f2250;
+  --color-header-ink: #ffffff;
+  /* goldlinie unter der kopfleiste: helles gold, weil das dunkle --color-gold auf dem dunkelblau zu schwach ist */
+  --color-header-line: #e6bf4f;
+  --color-line-strong: #7a8496;
+  /* kobaltblau, hauptfarbe und einzige farbe für hauptaktionen */
+  --color-brand: #1f4fd1;
+  --color-brand-ink: #ffffff;
+  --color-brand-soft: #e8eefc;
+  /* petrol für lernen und training */
+  --color-learn: #0f766e;
+  --color-learn-ink: #ffffff;
+  --color-learn-soft: #e6f4f2;
+  /* violett für hilfe, anfragen und chat */
+  --color-help: #6941c6;
+  --color-help-ink: #ffffff;
+  --color-help-soft: #efe9fb;
+  /* gold für zertifikate, siegel und erfolge, zur medaille passend. dunkler als #a37a00, das auf weiß nur 3,9 zu 1 erreicht */
+  --color-gold: #866300;
+  --color-gold-ink: #ffffff;
+  --color-gold-soft: #fbf1cf;
+  /* gelb nur warnung, rot nur gefahr, grün nur erledigt, sicherheitsblau nur hinweis (unabhängig vom hersteller) */
+  --color-safety: #ffd400;
+  --color-safety-ink: #0b1324;
+  --color-danger: #c62828;
+  --color-danger-ink: #ffffff;
+  --color-ok: #15803d;
+  --color-ok-ink: #ffffff;
+  --color-notice: #1d5aa8;
+  --color-notice-ink: #ffffff;
+  /* hintergrund der 3d-halle in der live-demo */
+  --color-hall: #cfd6dc;
+  --color-badge-bg: #eef1f5;
+  --color-badge-ink: #1f2933;
+  /* chips: farbe nur, wo sie etwas bedeutet. kategorien in eigenen tönen, die keiner signalfarbe ähneln */
+  --color-cat-a-bg: #efeafe;
+  --color-cat-a-ink: #5b21b6;
+  --color-cat-b-bg: #fce7f3;
+  --color-cat-b-ink: #9d174d;
+  --color-cat-c-bg: #e0e7ff;
+  --color-cat-c-ink: #3730a3;
+  --color-neutral-bg: #f1f5f9;
+  --color-neutral-ink: #475569;
+  /* fortschritt im lernbereich: petrol getönt */
+  --color-learn-tint: #e3f0ef;
+  --color-learn-tint-ink: #1f5753;
+  /* offene aufgabe: leerer kreis mit grauem rahmen, text in neutral-ink */
+  --color-todo-ring: #64748b;
+  /* zertifikat: tinte der unterschrift und stempelfarbe, dunkelblau (nie rot, rot heißt gefahr) */
+  --color-pen: #1e3a8a;
+  --color-stamp: #1e3a8a;
+  /* stufen nach dem medaillen-prinzip: bronze, silber, gold (gedämpftes metall, nie wie warngelb), immer mit medaille und punkten */
+  --color-level1-bg: #f6e9dd;
+  --color-level1-ink: #6b3f1d;
+  --color-level1-ring: #a0673a;
+  --color-level2-bg: #eef1f4;
+  --color-level2-ink: #3f4a56;
+  --color-level2-ring: #7b8794;
+  --color-level3-bg: #fbf3d5;
+  --color-level3-ink: #6b5200;
+  --color-level3-ring: #b08d1a;
+  /* erledigt und geprüft: dunkelgrün auf hellgrün */
+  --color-ok-soft: #dcfce7;
+  --color-ok-strong: #166534;
+  /* richtige quiz-antwort: kräftiges grün als rahmen, text in dunkelgrün */
+  --color-right: #16a34a;
+  /* status abgelaufen und entzogen: hell getönt mit dunkelroter schrift, gleicher aufbau wie „gültig“ (ok-soft/ok-strong) */
+  --color-bad-soft: #fee2e2;
+  --color-bad-strong: #991b1b;
+  /* falsche antwort und gefahr: heller hintergrund zum roten rahmen */
+  --color-danger-soft: #fdeeee;
+  /* warnung als fläche: helles gelb zum gelben rahmen */
+  --color-safety-soft: #fff8d6;
+  --tap: 3rem;
+  --radius: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --shadow-xs: 0 1px 2px rgb(11 19 36 / 0.06);
+  --shadow-sm: 0 1px 2px rgb(11 19 36 / 0.06), 0 2px 6px rgb(11 19 36 / 0.05);
+  --shadow-md: 0 2px 4px rgb(11 19 36 / 0.05), 0 8px 24px rgb(11 19 36 / 0.08);
+  --shadow-lg: 0 -4px 12px rgb(11 19 36 / 0.06), 0 -16px 48px rgb(11 19 36 / 0.16);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur: 220ms;
+}
+
+/* hauptfarbe des herstellers aus den einstellungen (--brand, --brand-ink, --brand-soft), ohne angabe merovia */
+:root {
+  --color-brand: var(--brand, #1f4fd1);
+  --color-brand-ink: var(--brand-ink, #ffffff);
+  --color-brand-soft: var(--brand-soft, #e8eefc);
+}
+
+/* dunkelmodus: data-mode="dark" setzt public/theme-init.js und lib/theme.ts (Wahl in „Einstellungen“, sonst das System), nur am bildschirm (gedruckt bleibt alles hell). eigene stufen aus denselben tönen,
+   jede kombination geprüft (contrast.test.ts). data-theme='light' hält eine seite hell, zum beispiel die live-bühne */
+@media screen {
+  :root[data-mode='dark']:not([data-theme='light']) {
+    color-scheme: dark;
+    --color-canvas: #0b1220;
+    --color-header: #08112b;
+    --color-header-ink: #e8edf5;
+    --color-header-line: #e6bf4f;
+    --color-surface: #151d2e;
+    --color-ink: #e8edf5;
+    --color-ink-soft: #a6b0c0;
+    --color-line: #283349;
+    --color-line-strong: #77839a;
+    --color-brand: var(--brand-dark, #8ea8ff);
+    --color-brand-ink: var(--brand-dark-ink, #0b1324);
+    --color-brand-soft: var(--brand-dark-soft, #1d2a4f);
+    --color-learn: #4fd1c0;
+    --color-learn-ink: #04201c;
+    --color-learn-soft: #12302d;
+    --color-help: #b9a4f7;
+    --color-help-ink: #1a0f3a;
+    --color-help-soft: #2b2150;
+    --color-gold: #e6bf4f;
+    --color-gold-ink: #2a1f00;
+    --color-gold-soft: #3a3010;
+    --color-safety: #ffd400;
+    --color-safety-ink: #0b1324;
+    --color-danger: #ff6b6b;
+    --color-danger-ink: #1f0505;
+    --color-ok: #4ade80;
+    --color-ok-ink: #04220f;
+    --color-notice: #6aa8ff;
+    --color-notice-ink: #06142b;
+    --color-hall: #2a333d;
+    --color-badge-bg: #222c3f;
+    --color-badge-ink: #dbe2ec;
+    --color-cat-a-bg: #2b2350;
+    --color-cat-a-ink: #c9b8ff;
+    --color-cat-b-bg: #3d1a31;
+    --color-cat-b-ink: #f7a8cf;
+    --color-cat-c-bg: #1e2350;
+    --color-cat-c-ink: #b4c0ff;
+    --color-neutral-bg: #222c3f;
+    --color-neutral-ink: #c3ccd9;
+    --color-learn-tint: #12302d;
+    --color-learn-tint-ink: #8fe0d4;
+    --color-todo-ring: #8c98ab;
+    --color-pen: #a9bdff;
+    --color-stamp: #8ea8ff;
+    --color-level1-bg: #3a2618;
+    --color-level1-ink: #f0c9a6;
+    --color-level1-ring: #c08a5a;
+    --color-level2-bg: #283039;
+    --color-level2-ink: #d5dce4;
+    --color-level2-ring: #9aa6b3;
+    --color-level3-bg: #3a3010;
+    --color-level3-ink: #f0d77a;
+    --color-level3-ring: #c9a63a;
+    --color-ok-soft: #10301f;
+    --color-ok-strong: #7ee2a4;
+    --color-right: #34d36f;
+    --color-bad-soft: #3f1a1c;
+    --color-bad-strong: #fca5a5;
+    --color-danger-soft: #3a1a1d;
+    --color-safety-soft: #362f10;
+    --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 6px rgb(0 0 0 / 0.3);
+    --shadow-md: 0 2px 4px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.4);
+    --shadow-lg: 0 -4px 12px rgb(0 0 0 / 0.3), 0 -16px 48px rgb(0 0 0 / 0.5);
+  }
+}
+
+/* indonesische variante: gleiche farben, aber größer, kräftiger und mit mehr führung */
+:root[data-variant='rich'] {
+  font-size: 112.5%;
+  --tap: 3.5rem;
+  --radius: 0.875rem;
+}
+
+/* schmale handys: in der kopfzeile nur das logo, damit die rolle ungekürzt neben dem zahnrad passt. bis 430 px bei allen
+   rollen. der name bleibt für screenreader lesbar, der link trägt ihn zusätzlich im aria-label */
+@media (max-width: 430px) {
+  .home-link > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* deutsche und englische variante: kompakt */
+:root[data-variant='compact'] {
+  font-size: 100%;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overflow-wrap: anywhere;
+}
+/* lange wörter („Spannungsschwankung“) in knöpfen und kacheln nach silben trennen statt mittendrin */
+.btn,
+.pick,
+.toggle-chip,
+.row-link,
+.chip {
+  hyphens: auto;
+}
+/* titel in listenzeilen: ganze wörter umbrechen, keine silbentrennung */
+.row-title {
+  hyphens: manual;
+}
+/* werkzeugknöpfe: nur an vorgegebenen stellen trennen (&shy;), sonst ganze wörter */
+.tool-btn {
+  hyphens: manual;
+}
+
+/* nur der stil des umbruchs: „text-wrap“ als kurzform würde „truncate“ (nowrap) der utilities überschreiben */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.015em;
+  text-wrap-style: balance;
+}
+h1 {
+  letter-spacing: -0.022em;
+}
+
+/* zahlen, uhrzeiten und nummern gleich breit */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* rollen-app auf breiten bildschirmen als handyrahmen. transform macht den rahmen zum bezug für fixierte
+   kinder, so bleiben wasserzeichen und überlagerungen im rahmen */
+@media (min-width: 512px) {
+  body:has(.shell-phone) {
+    background:
+      radial-gradient(60rem 40rem at 50% -10%, color-mix(in srgb, var(--color-brand) 14%, transparent), transparent 70%),
+      #e6eaf0;
+  }
+  .shell-phone {
+    border-inline: 1px solid var(--color-line);
+    box-shadow: 0 0 0 1px rgb(11 19 36 / 0.04), 0 24px 64px rgb(11 19 36 / 0.18);
+    transform: translateZ(0);
+  }
+}
+
+/* lernen und training in petrol, kopfzeile und siegel behalten die farbe des herstellers */
+[data-area='learn'] {
+  --color-brand: var(--color-learn);
+  --color-brand-ink: var(--color-learn-ink);
+  --color-brand-soft: var(--color-learn-soft);
+  /* hover im lernbereich in petrol */
+  --hover-tint: color-mix(in srgb, var(--color-learn) 8%, transparent);
+}
+/* hilfe, anfragen und chat in violett */
+[data-area='help'] {
+  --color-brand: var(--color-help);
+  --color-brand-ink: var(--color-help-ink);
+  --color-brand-soft: var(--color-help-soft);
+  --hover-tint: color-mix(in srgb, var(--color-help) 8%, transparent);
+}
+/* zertifikate, siegel und erfolge in gold. nur die bereichsfarbe (--area), die hauptfarbe bleibt: das zertifikat selbst
+   und der druck behalten ihre farben */
+[data-area='cert'] {
+  --area: var(--color-gold);
+  --area-ink: var(--color-gold-ink);
+  --area-soft: var(--color-gold-soft);
+  --hover-tint: color-mix(in srgb, var(--color-gold) 8%, transparent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* bewegung: kurz und ruhig. wer weniger bewegung möchte, bekommt keine */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes typing {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+/* jede seite erscheint mit einer kurzen bewegung, der schrittwechsel der anleitung ebenso */
+.page-enter {
+  animation: fade-up var(--dur) var(--ease) both;
+}
+
+/* hover nur mit maus, sonst bleibt er am handy hängen. getönt in der farbe des bereichs */
+:root {
+  --hover-tint: color-mix(in srgb, var(--color-brand) 7%, transparent);
+}
+@media (hover: hover) {
+  .btn:not(:disabled):not(.btn-primary):not(.btn-ok):not(.btn-dark):not(.btn-danger):hover,
+  .tab:hover,
+  .side-link:hover,
+  .head-select:hover,
+  .home-link:hover,
+  .pick:not(:disabled):hover,
+  .row-link:not(:disabled):hover,
+  .card-link:hover,
+  .icon-btn:hover {
+    background-color: var(--hover-tint);
+    cursor: pointer;
+  }
+  .btn-primary:not(:disabled):hover {
+    background-color: color-mix(in srgb, var(--color-brand) 88%, #000000);
+    border-color: color-mix(in srgb, var(--color-brand) 88%, #000000);
+  }
+  .btn-ok:not(:disabled):hover {
+    background-color: color-mix(in srgb, var(--color-ok) 88%, #000000);
+  }
+  .btn-dark:not(:disabled):hover,
+  .btn-danger:not(:disabled):hover {
+    filter: brightness(0.92);
+  }
+  .tile:hover,
+  .card-link:hover {
+    border-color: color-mix(in srgb, var(--color-brand) 40%, var(--color-line));
+    box-shadow: var(--shadow-md);
+  }
+  /* zeilen mit checkbox oder radio sind als ganzes klickbar */
+  label:has(> input:is([type='checkbox'], [type='radio']):not(:disabled)):hover {
+    background-color: var(--hover-tint);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+}
+/* deaktivierte buttons: kein hover, kein gedrückt-zustand */
+.btn:disabled,
+.pick:disabled {
+  cursor: not-allowed;
+}
+.tab:active,
+.side-link:active,
+.home-link:active,
+.pick:not(:disabled):active,
+.row-link:not(:disabled):active,
+.card-link:active,
+.icon-btn:active {
+  background-color: color-mix(in srgb, var(--color-brand) 14%, transparent);
+}
+
+@layer components {
+  /* knopf: sekundär neutral, damit die eine hauptaktion je bildschirm (btn-primary) heraussticht */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: var(--tap);
+    min-width: var(--tap);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-xs);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease),
+      box-shadow var(--dur-fast) var(--ease),
+      transform var(--dur-fast) var(--ease);
+  }
+  .btn > svg {
+    color: var(--btn-icon, var(--color-brand));
+  }
+  .btn:not(:disabled):active {
+    transform: scale(0.98);
+    background-color: color-mix(in srgb, var(--color-brand) 10%, var(--color-surface));
+  }
+  .btn-primary:not(:disabled):active,
+  .btn-ok:not(:disabled):active,
+  .btn-dark:not(:disabled):active,
+  .btn-danger:not(:disabled):active {
+    filter: brightness(0.88);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+  /* gefahr und stopp, zum beispiel ablehnen */
+  .btn-danger {
+    --btn-icon: currentColor;
+    background: var(--color-danger);
+    border-color: var(--color-danger);
+    color: var(--color-danger-ink);
+  }
+  /* ruhige zweitaktion ohne bedeutung, zum beispiel sperren */
+  .btn-quiet {
+    --btn-icon: var(--color-ink-soft);
+    color: var(--color-ink);
+  }
+  /* ohne rahmen, für dritte aktionen in einer zeile */
+  .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    color: var(--color-brand);
+  }
+  .btn-primary,
+  .btn-primary:not(:disabled):active {
+    --btn-icon: currentColor;
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-brand-ink);
+    box-shadow:
+      0 1px 2px color-mix(in srgb, var(--color-brand) 35%, transparent),
+      inset 0 1px 0 rgb(255 255 255 / 0.14);
+  }
+  /* beenden und stoppen, ohne gefahr */
+  .btn-dark {
+    --btn-icon: currentColor;
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-surface);
+  }
+  .btn-ok,
+  .btn-ok:not(:disabled):active {
+    --btn-icon: currentColor;
+    background: var(--color-ok);
+    border-color: var(--color-ok);
+    color: var(--color-ok-ink);
+  }
+  /* große hauptaktion im daumenbereich */
+  .btn-lg {
+    min-height: calc(var(--tap) + 0.5rem);
+    font-size: 1.0625rem;
+    border-radius: var(--radius-lg);
+  }
+  :root[data-variant='rich'] .btn {
+    font-weight: 700;
+    /* platz für lange indonesische wörter in zweispaltigen leisten */
+    padding-inline: 0.75rem;
+  }
+  /* rundes icon-feld, zum beispiel „mehr“ in der kopfzeile */
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    min-width: var(--tap);
+    min-height: var(--tap);
+    border-radius: 999px;
+    color: var(--color-ink);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    box-shadow: var(--shadow-xs);
+  }
+  /* ganze karte als ziel, ein tipp öffnet */
+  .card-link {
+    display: block;
+    width: 100%;
+    text-align: left;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      box-shadow var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease),
+      transform var(--dur-fast) var(--ease);
+  }
+  .card-link:active {
+    transform: scale(0.99);
+  }
+  /* liste aus zeilen in einer karte: ruhig getrennt, jede zeile tippbar */
+  .list {
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+  }
+  .list > li + li {
+    border-top: 1px solid var(--color-line);
+  }
+  .row-link {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    width: 100%;
+    min-height: calc(var(--tap) + 0.75rem);
+    padding: 0.75rem 1rem;
+    background: transparent;
+    border: 0;
+    color: var(--color-ink);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease);
+  }
+  .row-link > svg:last-child {
+    color: var(--color-ink-soft);
+  }
+  .row-link:disabled {
+    cursor: not-allowed;
+    color: var(--color-ink-soft);
+  }
+  .row-link:disabled .icon-tile {
+    background: var(--color-canvas);
+    color: var(--color-ink-soft);
+  }
+  /* farbiges symbolfeld am zeilenanfang */
+  .icon-tile {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    background: var(--area-soft, var(--color-brand-soft));
+    color: var(--area, var(--color-brand));
+  }
+  .icon-tile-lg {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+  }
+  /* kleine überschrift über einer gruppe */
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+  .field {
+    width: 100%;
+    min-height: var(--tap);
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font: inherit;
+    transition:
+      border-color var(--dur-fast) var(--ease),
+      box-shadow var(--dur-fast) var(--ease);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand) 22%, transparent);
+  }
+  .field::placeholder {
+    color: color-mix(in srgb, var(--color-ink-soft) 80%, transparent);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.5rem;
+    background: var(--color-badge-bg);
+    color: var(--color-badge-ink);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+  /* chips: jede art hat einen festen stil, farbe nie allein (immer text oder icon) */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 1.5rem;
+    padding: 0.125rem 0.625rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: var(--color-neutral-bg);
+    color: var(--color-neutral-ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .chip-cat-a {
+    background: var(--color-cat-a-bg);
+    color: var(--color-cat-a-ink);
+  }
+  .chip-cat-b {
+    background: var(--color-cat-b-bg);
+    color: var(--color-cat-b-ink);
+  }
+  .chip-cat-c {
+    background: var(--color-cat-c-bg);
+    color: var(--color-cat-c-ink);
+  }
+  /* stufenfarbe: .level-1/2/3 setzt die drei werte, chip und kachel lesen sie */
+  .level-1 {
+    --lv-bg: var(--color-level1-bg);
+    --lv-ink: var(--color-level1-ink);
+    --lv-ring: var(--color-level1-ring);
+  }
+  .level-2 {
+    --lv-bg: var(--color-level2-bg);
+    --lv-ink: var(--color-level2-ink);
+    --lv-ring: var(--color-level2-ring);
+  }
+  .level-3 {
+    --lv-bg: var(--color-level3-bg);
+    --lv-ink: var(--color-level3-ink);
+    --lv-ring: var(--color-level3-ring);
+  }
+  .chip-level {
+    background: var(--lv-bg, var(--color-surface));
+    border-color: var(--lv-ring, var(--color-line-strong));
+    color: var(--lv-ink, var(--color-ink));
+  }
+  .level-tile {
+    background: var(--lv-bg) !important;
+    color: var(--lv-ink) !important;
+    box-shadow: inset 0 0 0 2px var(--lv-ring);
+  }
+  .level-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    border: 1.5px solid var(--lv-ring);
+    background: var(--lv-bg);
+    color: var(--lv-ink);
+  }
+  .chip-remote {
+    background: var(--color-surface);
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+  }
+  .chip-brand {
+    background: var(--color-brand);
+    color: var(--color-brand-ink);
+  }
+  .chip-brand-soft {
+    background: var(--color-brand-soft);
+    color: var(--color-brand);
+  }
+  .chip-danger {
+    background: var(--color-danger);
+    color: var(--color-danger-ink);
+  }
+  .chip-learn {
+    background: var(--color-learn-tint);
+    color: var(--color-learn-tint-ink);
+  }
+  /* erledigt: grüner gefüllter kreis mit weißem häkchen. offen: leerer kreis mit grauem rahmen */
+  .task-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    border: 2px solid var(--color-todo-ring);
+  }
+  .task-mark[data-done='true'] {
+    border-color: var(--color-ok);
+    background: var(--color-ok);
+    color: var(--color-ok-ink);
+  }
+  .task-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--color-neutral-ink);
+  }
+  .task-state[data-done='true'] {
+    color: var(--color-ok-strong);
+    font-weight: 600;
+  }
+  .chip-ok {
+    background: var(--color-ok-soft);
+    color: var(--color-ok-strong);
+  }
+  /* abgelaufen und entzogen: gleich aufgebaut wie gültig, nur in rot */
+  .chip-bad {
+    background: var(--color-bad-soft);
+    color: var(--color-bad-strong);
+  }
+  .chip-draft {
+    background: var(--color-surface);
+    border: 1px dashed var(--color-neutral-ink);
+    color: var(--color-neutral-ink);
+    white-space: normal;
+  }
+  /* sicherheitshinweis nach warnstufen (ansi z535 / iso 3864): kopfzeile mit signalwort, darunter der text */
+  .signal {
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--signal-bg);
+    background: var(--signal-soft, var(--color-surface));
+    color: var(--color-ink);
+    overflow: hidden;
+  }
+  .signal-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    background: var(--signal-bg);
+    color: var(--signal-ink);
+    font-size: 0.875rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .signal-body {
+    padding: 0.625rem 0.875rem 0.75rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .signal-danger {
+    --signal-bg: var(--color-danger);
+    --signal-ink: var(--color-danger-ink);
+    --signal-soft: var(--color-danger-soft);
+  }
+  .signal-warning {
+    --signal-bg: var(--color-safety);
+    --signal-ink: var(--color-safety-ink);
+    --signal-soft: var(--color-safety-soft);
+    border-color: var(--color-safety-ink);
+  }
+  .signal-notice {
+    --signal-bg: var(--color-notice);
+    --signal-ink: var(--color-notice-ink);
+  }
+  /* sicherheitshinweis in anlehnung an iso 7010: gelb mit schwarzem text */
+  .safety {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-safety);
+    color: var(--color-safety-ink);
+    font-weight: 600;
+    border: 2px solid var(--color-safety-ink);
+  }
+  .danger-note {
+    background: var(--color-danger);
+    color: var(--color-danger-ink);
+    border-color: var(--color-danger);
+  }
+  /* hinweis auf eine fehlende eingabe, keine gefahr */
+  .alert-text {
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius);
+    border-left: 6px solid var(--color-safety);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  /* banner: kurze rückmeldung mit symbol, farbe nach bedeutung */
+  .banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--banner-line, var(--color-line));
+    background: var(--banner-bg, var(--color-brand-soft));
+    color: var(--banner-ink, var(--color-ink));
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .banner > svg {
+    margin-top: 0.0625rem;
+    color: var(--banner-icon, var(--color-brand));
+  }
+  .banner-ok {
+    --banner-bg: var(--color-ok-soft);
+    --banner-line: color-mix(in srgb, var(--color-ok) 30%, transparent);
+    --banner-ink: var(--color-ok-strong);
+    --banner-icon: var(--color-ok);
+  }
+  .banner-warn {
+    --banner-bg: var(--color-safety-soft);
+    --banner-line: var(--color-safety);
+    --banner-icon: var(--color-safety-ink);
+  }
+  .banner-danger {
+    --banner-bg: var(--color-danger-soft);
+    --banner-line: color-mix(in srgb, var(--color-danger) 35%, transparent);
+    --banner-icon: var(--color-danger);
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    min-height: 8rem;
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    text-align: left;
+    cursor: pointer;
+    box-shadow: var(--shadow-xs);
+  }
+  .tile:active {
+    transform: scale(0.98);
+  }
+  /* tab-leiste unten: symbol in einer pille, text darunter (wie material 3) */
+  .tab {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: calc(var(--tap) + 0.75rem);
+    padding: 0.5rem 0.25rem 0.375rem;
+    color: var(--color-ink-soft);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    background: transparent;
+    /* Tab-Namen nie mitten im Wort brechen */
+    overflow-wrap: normal;
+    min-width: 0;
+  }
+  /* bei fünf Tabs (Partner) etwas kleiner, damit auch „Pemeriksaan“ auf 390 px in eine Zeile passt */
+  nav:has(> .tab:nth-child(5)) .tab {
+    font-size: 0.6875rem;
+    padding-inline: 0.125rem;
+  }
+  .tab-pill {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 2rem;
+    border-radius: 999px;
+    /* jedes symbol in der farbe seines bereichs */
+    color: var(--area, var(--color-brand));
+    transition: background-color var(--dur) var(--ease);
+  }
+  .tab[aria-current='page'] {
+    color: var(--area, var(--color-brand));
+  }
+  .tab[aria-current='page'] .tab-pill {
+    background: var(--area-soft, var(--color-brand-soft));
+  }
+  @media (hover: hover) {
+    .tab:hover {
+      background: transparent;
+    }
+    .tab:hover .tab-pill {
+      background: var(--hover-tint);
+    }
+    .tab[aria-current='page']:hover .tab-pill {
+      background: var(--area-soft, var(--color-brand-soft));
+    }
+  }
+  /* eintrag der seitenleiste und des menüs */
+  .side-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: var(--tap);
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius);
+    color: var(--color-ink);
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+  .side-link > svg {
+    color: var(--area, var(--color-brand));
+  }
+  .side-link[aria-current='page'] {
+    background: var(--area-soft, var(--color-brand-soft));
+    color: var(--area, var(--color-brand));
+  }
+  .side-link[aria-current='page'] > svg {
+    color: var(--area, var(--color-brand));
+  }
+  /* auswahlkarte, zum beispiel rollen: gewählt mit dickem rahmen und häkchen */
+  .pick {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    width: 100%;
+    min-height: var(--tap);
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    text-align: left;
+    cursor: pointer;
+    box-shadow: var(--shadow-xs);
+    transition:
+      border-color var(--dur-fast) var(--ease),
+      box-shadow var(--dur-fast) var(--ease);
+  }
+  .pick > svg:first-child {
+    color: var(--color-brand);
+  }
+  .pick[aria-checked='true'] {
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 2px var(--color-brand);
+  }
+  .pick-mark {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    border: 2px solid var(--color-line-strong);
+  }
+  .pick[aria-checked='true'] .pick-mark {
+    border-color: var(--color-brand);
+    background: var(--color-brand);
+    color: var(--color-brand-ink);
+  }
+  /* segmentierte auswahl, zum beispiel sprache: eine leiste, das gewählte feld hebt sich ab */
+  .segmented {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: calc(var(--radius) + 0.25rem);
+    background: var(--color-neutral-bg);
+  }
+  .segmented > button {
+    min-height: var(--tap);
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--color-ink-soft);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+  .segmented > button[aria-checked='true'],
+  .segmented > button[aria-pressed='true'] {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-sm);
+  }
+  /* logo und app-name: link zur startseite der rolle */
+  .home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--tap);
+    padding: 0 0.5rem;
+    margin-left: -0.5rem;
+    border-radius: var(--radius);
+    color: var(--color-ink);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  /* kopfleiste: dunkelblau mit heller schrift. das zeichen sitzt auf einer kachel in der flächenfarbe (hell weiß, dunkel
+     dunkelblau), damit die herstellerfarbe in beiden modi lesbar bleibt (brand auf surface ist im kontrasttest) */
+  .app-header {
+    background: var(--color-header);
+    color: var(--color-header-ink);
+    border-bottom: 2px solid var(--color-header-line);
+  }
+  .app-header .home-link,
+  .app-header .icon-btn {
+    color: var(--color-header-ink);
+  }
+  .app-header .home-link > svg {
+    background: var(--color-surface);
+    border-radius: 0.5rem;
+    padding: 2px;
+    box-sizing: content-box;
+  }
+  .app-header .head-select {
+    border-color: transparent;
+  }
+  @media (hover: hover) {
+    .app-header .home-link:hover,
+    .app-header .icon-btn:hover {
+      background-color: color-mix(in srgb, var(--color-header-ink) 10%, transparent);
+    }
+  }
+  /* bestätigung nach einer aktion: dunkelblau mit goldenem haken, unter der kopfzeile, damit sie keine eingabe oder aktion verdeckt */
+  .toast-host {
+    position: fixed;
+    inset-inline: 1rem;
+    top: 4rem;
+    z-index: 60;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .toast {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    max-width: 28rem;
+    padding: 0.75rem 1rem 0.75rem 0.75rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-header);
+    color: var(--color-header-ink);
+    border: 1px solid color-mix(in srgb, var(--color-header-ink) 18%, transparent);
+    box-shadow: var(--shadow-md);
+    font-weight: 600;
+    animation: toast-in var(--dur) var(--ease);
+  }
+  .toast-mark {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    /* goldener kreis wie die linie unter der kopfleiste, haken in der farbe der kopfleiste (paar im kontrasttest) */
+    background: var(--color-header-line);
+    color: var(--color-header);
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .toast {
+      animation: none;
+    }
+  }
+  /* rollen-knopf in der kopfzeile: öffnet „mehr“ */
+  .head-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 3rem;
+    padding: 0.25rem 0.625rem 0.25rem 0.375rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .progress {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-line);
+    overflow: hidden;
+  }
+  .progress > div {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--color-brand);
+    transition: width var(--dur) var(--ease);
+  }
+  /* schrittanzeige als segmente: erledigt, aktuell, offen */
+  .steps-bar {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .steps-bar > span {
+    flex: 1 1 0;
+    height: 0.375rem;
+    border-radius: 999px;
+    background: var(--color-line);
+    transition: background-color var(--dur) var(--ease);
+  }
+  .steps-bar > span[data-state='done'] {
+    background: var(--color-brand);
+  }
+  .steps-bar > span[data-state='current'] {
+    background: color-mix(in srgb, var(--color-brand) 55%, var(--color-line));
+  }
+  /* platzhalter während des ladens statt drehendem kreis */
+  .skeleton {
+    border-radius: var(--radius);
+    background: linear-gradient(90deg, var(--color-neutral-bg) 0%, var(--color-surface) 50%, var(--color-neutral-bg) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.2s linear infinite;
+  }
+  /* ausklappbereich: barrierefrei über details/summary, sanft geöffnet */
+  .disclosure {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-xs);
+  }
+  .disclosure > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: calc(var(--tap) + 0.25rem);
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+    border-radius: var(--radius-lg);
+  }
+  .disclosure > summary::-webkit-details-marker {
+    display: none;
+  }
+  .disclosure > summary > .chev {
+    margin-left: auto;
+    color: var(--color-ink-soft);
+    transition: transform var(--dur) var(--ease);
+  }
+  .disclosure[open] > summary > .chev {
+    transform: rotate(180deg);
+  }
+  .disclosure[open] > summary + * {
+    animation: fade-up var(--dur) var(--ease) both;
+  }
+  .disclosure-body {
+    padding: 0 1rem 1rem;
+  }
+  /* ruhiger ausklappbereich ohne rahmen, zum beispiel „mehr erfahren“ */
+  .disclosure-plain {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .disclosure-plain > summary {
+    padding-inline: 0;
+    color: var(--color-brand);
+  }
+  .disclosure-plain .disclosure-body {
+    padding-inline: 0;
+  }
+  /* bottom-sheet auf dem handy, mittiges fenster auf großen bildschirmen */
+  .sheet {
+    width: 100%;
+    max-width: 30rem;
+    max-height: 88dvh;
+    margin: auto auto 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-lg);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .sheet[open] {
+    animation: sheet-up var(--dur) var(--ease) both;
+  }
+  .sheet::backdrop {
+    background: rgb(11 19 36 / 0.4);
+    animation: fade-in var(--dur) var(--ease) both;
+  }
+  .sheet-grip {
+    width: 2.5rem;
+    height: 0.3125rem;
+    margin: 0.625rem auto 0;
+    border-radius: 999px;
+    background: var(--color-line);
+  }
+  @media (min-width: 40rem) {
+    .sheet {
+      margin: auto;
+      border-radius: var(--radius-xl);
+    }
+    .sheet[open] {
+      animation: fade-up var(--dur) var(--ease) both;
+    }
+  }
+  /* leerzustand: symbol, ein satz, höchstens eine aktion */
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem 1rem;
+    border: 1px dashed var(--color-line-strong);
+    border-radius: var(--radius-lg);
+    color: var(--color-ink-soft);
+    text-align: center;
+  }
+  .empty > svg {
+    color: var(--color-line-strong);
+  }
+  /* hauptaktion der startseite: groß, im daumenbereich, in der markenfarbe */
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    width: 100%;
+    min-height: 11.5rem;
+    padding: 1.25rem;
+    border: 0;
+    border-radius: var(--radius-xl);
+    color: var(--color-brand-ink);
+    text-align: left;
+    overflow: hidden;
+    cursor: pointer;
+    background:
+      radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--color-brand) 55%, #ffffff) 0%, transparent 60%),
+      linear-gradient(160deg, var(--color-brand) 0%, color-mix(in srgb, var(--color-brand) 72%, #000000) 100%);
+    box-shadow:
+      0 12px 32px color-mix(in srgb, var(--color-brand) 30%, transparent),
+      inset 0 1px 0 rgb(255 255 255 / 0.18);
+    transition:
+      transform var(--dur-fast) var(--ease),
+      box-shadow var(--dur-fast) var(--ease);
+  }
+  .hero:active {
+    transform: scale(0.985);
+  }
+  @media (hover: hover) {
+    .hero:hover {
+      box-shadow:
+        0 16px 40px color-mix(in srgb, var(--color-brand) 38%, transparent),
+        inset 0 1px 0 rgb(255 255 255 / 0.18);
+    }
+  }
+  .hero-icon {
+    display: grid;
+    place-items: center;
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: 1.125rem;
+    background: rgb(255 255 255 / 0.16);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+  }
+  .hero-arrow {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    opacity: 0.9;
+  }
+  /* anleitung: 3d-fenster wie ein fotostudio, sanfter verlauf hinter dem modell */
+  .viewer {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-line);
+    background:
+      radial-gradient(120% 85% at 50% 15%, var(--color-surface) 0%, color-mix(in srgb, var(--color-canvas) 70%, var(--color-line)) 100%);
+    box-shadow: var(--shadow-sm);
+  }
+  .viewer-overlay {
+    position: absolute;
+    display: flex;
+    gap: 0.5rem;
+    pointer-events: none;
+  }
+  .viewer-overlay > * {
+    pointer-events: auto;
+  }
+  .viewer-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    max-width: 100%;
+    padding: 0.25rem 0.625rem 0.25rem 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-sm);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .viewer-dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 999px;
+    background: var(--color-safety);
+    box-shadow: 0 0 0 2px var(--color-safety-ink);
+    flex-shrink: 0;
+  }
+  .viewer-hint {
+    animation: fade-in var(--dur) var(--ease) both, fade-out 400ms var(--ease) 4s forwards;
+  }
+  /* untere leiste der anleitung: zurück und die eine hauptaktion im daumenbereich */
+  /* deckend: der text darunter scheint nicht durch, auch nicht durch den gesperrten zurück-knopf */
+  .guide-nav {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-line);
+    box-shadow: 0 -8px 24px -16px rgb(11 19 36 / 0.25);
+  }
+  /* kopf des chats wie im messenger: bleibt oben stehen, deckend, mit trennlinie zum verlauf */
+  .chat-head {
+    position: sticky;
+    top: -1rem;
+    z-index: 10;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-line);
+  }
+  /* erfolg: grüner kreis mit haken, springt kurz auf */
+  .success-mark {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 999px;
+    background: var(--color-ok);
+    color: var(--color-ok-ink);
+    box-shadow: 0 0 0 8px var(--color-ok-soft);
+    animation: pop 320ms var(--ease) both;
+  }
+  /* mehrfachauswahl als pillen: an = markenfarbe hell, mit haken */
+  .toggle-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease);
+  }
+  .toggle-chip > svg {
+    color: var(--color-ink-soft);
+  }
+  .toggle-chip[aria-checked='true'] {
+    border-color: var(--color-brand);
+    background: var(--color-brand-soft);
+    color: var(--color-ink);
+  }
+  .toggle-chip[aria-checked='true'] > svg {
+    color: var(--color-brand);
+  }
+  /* schalter: zeigt den zustand des umgebenden role=switch an */
+  .switch {
+    position: relative;
+    flex-shrink: 0;
+    width: 3rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background: var(--color-line-strong);
+    transition: background-color var(--dur-fast) var(--ease);
+  }
+  .switch::after {
+    content: '';
+    position: absolute;
+    top: 0.1875rem;
+    left: 0.1875rem;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 999px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--dur-fast) var(--ease);
+  }
+  [aria-checked='true'] > .switch {
+    background: var(--color-brand);
+  }
+  [aria-checked='true'] > .switch::after {
+    transform: translateX(1.25rem);
+  }
+  /* werkzeugleiste unter der 3d-ansicht: symbol über kurzer beschriftung */
+  .tool-btn {
+    flex-direction: column;
+    gap: 0.25rem;
+    min-height: 3.75rem;
+    padding: 0.375rem 0.125rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+  }
+  :root[data-variant='rich'] .tool-btn {
+    padding-inline: 0.125rem;
+  }
+  /* wochenraster des meisters: jede zelle ein slot, ein tipp schaltet frei/gesperrt */
+  .slot-grid {
+    border-collapse: separate;
+    border-spacing: 0.25rem;
+  }
+  .slot-grid th {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    padding: 0 0.125rem;
+    white-space: nowrap;
+  }
+  .slot-cell {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-width: 2.75rem;
+    min-height: 3rem;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      transform var(--dur-fast) var(--ease);
+  }
+  .slot-cell:active {
+    transform: scale(0.95);
+  }
+  .slot-cell[data-state='free'],
+  .slot-dot[data-state='free'] {
+    background: var(--color-brand-soft);
+    color: var(--color-brand);
+    border-color: color-mix(in srgb, var(--color-brand) 30%, transparent);
+  }
+  .slot-cell[data-state='blocked'],
+  .slot-dot[data-state='blocked'] {
+    background: var(--color-badge-bg);
+    color: var(--color-ink-soft);
+    border-color: var(--color-line);
+  }
+  .slot-cell[data-state='booked'],
+  .slot-dot[data-state='booked'] {
+    background: var(--color-brand);
+    color: var(--color-brand-ink);
+  }
+  .slot-dot {
+    display: inline-block;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 0.25rem;
+    border: 1px solid transparent;
+  }
+  /* chat: sprechblasen mit kleiner ecke zur absenderseite */
+  .bubble {
+    max-width: 85%;
+    padding: 0.5rem 0.875rem 0.375rem;
+    border-radius: 1.125rem;
+    box-shadow: var(--shadow-xs);
+    animation: fade-up var(--dur) var(--ease) both;
+  }
+  .bubble-own {
+    background: var(--color-brand);
+    color: var(--color-brand-ink);
+    border-bottom-right-radius: 0.375rem;
+  }
+  .bubble-other {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-bottom-left-radius: 0.375rem;
+  }
+  .bubble-time {
+    margin-top: 0.125rem;
+    font-size: 0.75rem;
+    text-align: right;
+    opacity: 0.8;
+  }
+  /* „partner schreibt …“: drei punkte, die nacheinander aufleuchten */
+  .typing-dots {
+    display: inline-flex;
+    gap: 0.25rem;
+  }
+  .typing-dots > span {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: currentColor;
+    animation: typing 1s var(--ease) infinite;
+  }
+  .typing-dots > span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .typing-dots > span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  /* schnellaktionen über der eingabe: eine zeile, seitlich wischbar */
+  .quick-row {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -1rem;
+    padding: 0.125rem 1rem 0.5rem;
+  }
+  .quick-row::-webkit-scrollbar {
+    display: none;
+  }
+  .quick-row > * {
+    flex: none;
+    min-height: var(--tap);
+    border-radius: 999px;
+    padding-inline: 0.875rem;
+    font-size: 0.9375rem;
+  }
+  /* lockout: rot umrandet, das sperrsymbol in rot */
+  .proof-lockout {
+    border: 2px solid var(--color-danger);
+  }
+  .proof-lockout-icon {
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+  }
+  .proof-done {
+    animation: fade-up var(--dur) var(--ease) both;
+  }
+  /* nummer der hilfe-stufe am symbol */
+  .tier-num {
+    position: absolute;
+    right: -0.375rem;
+    bottom: -0.375rem;
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: var(--color-surface);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    box-shadow: 0 0 0 2px var(--color-surface);
+  }
+  /* große kennzahl */
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+  .stat-value {
+    font-size: 1.875rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-ink-soft);
+  }
+}
+
+/* buttontext in einer zeile, zum beispiel „reparatur abschließen“ */
+.nowrap {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+/* bestätigung eines schritts ohne nachweis: große tippfläche, auch mit handschuhen */
+.confirm-step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--tap);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--color-line-strong);
+  background: var(--color-surface);
+  font-weight: 700;
+  cursor: pointer;
+}
+.confirm-step input {
+  width: 1.75rem;
+  height: 1.75rem;
+  accent-color: var(--color-ok);
+  flex-shrink: 0;
+}
+.confirm-step.is-done {
+  border-color: var(--color-ok);
+  background: var(--color-ok-soft);
+  color: var(--color-ok-strong);
+}
+@media (hover: hover) {
+  .confirm-step:hover {
+    background-color: var(--hover-tint);
+  }
+}
+
+/* roter punkt während der audioaufnahme */
+.rec-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: var(--color-danger);
+  animation: alarm-pulse 1.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rec-dot {
+    animation: none;
+  }
+}
+
+/* antwortoption im quiz. nach dem prüfen: richtig leuchtgrün (deutlich anders als petrol), falsch rot */
+.answer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--tap);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+fieldset:disabled .answer {
+  cursor: default;
+}
+.answer.is-chosen {
+  border: 2px solid var(--color-brand);
+}
+.answer.is-right {
+  border: 3px solid var(--color-right);
+  background: var(--color-ok-soft);
+  color: var(--color-ok-strong);
+  font-weight: 700;
+}
+.answer.is-wrong {
+  border: 3px solid var(--color-danger);
+  background: var(--color-danger-soft);
+  color: var(--color-ink);
+}
+.answer.is-wrong > svg {
+  color: var(--color-danger);
+}
+.answer-label {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.answer.is-wrong .answer-label {
+  color: var(--color-danger);
+}
+@media (hover: hover) {
+  fieldset:not(:disabled) .answer:hover {
+    background-color: var(--hover-tint);
+  }
+}
+
+/* zertifikat: kompakte karte im pass */
+/* zertifikat als karte: wie ein ausweis, oben die markenfarbe */
+.cert-card {
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-line);
+  border-top: 4px solid var(--color-brand);
+  background: linear-gradient(180deg, var(--color-brand-soft), var(--color-surface) 45%);
+  box-shadow: var(--shadow-sm);
+}
+
+/* zertifikat (vollansicht): ruhig, viel weißraum, feiner rahmen, dezentes linienmuster */
+.cert-doc {
+  --cert-pattern: color-mix(in srgb, var(--color-brand) 5%, transparent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem 1.25rem;
+  border: 1px solid var(--color-line-strong);
+  outline: 1px solid var(--color-line);
+  outline-offset: -0.5rem;
+  border-radius: 0.25rem;
+  background:
+    repeating-linear-gradient(135deg, var(--cert-pattern) 0 1px, transparent 1px 14px),
+    var(--color-surface);
+  color: var(--color-ink);
+}
+.cert-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+/* siegel-emblem: plakette mit logo auf dem id-schild, ein zeichen */
+.cert-id-plate {
+  display: block;
+  width: min(22rem, 100%);
+  height: auto;
+  flex-shrink: 0;
+}
+.seal .cert-id-plate {
+  width: min(20rem, 100%);
+  margin-bottom: 0.5rem;
+}
+.cert-number {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.75rem;
+  color: var(--color-ink-soft);
+}
+.cert-number strong {
+  font-size: 1rem;
+  color: var(--color-ink);
+}
+.cert-medal {
+  display: block;
+  margin: 0 auto;
+}
+.cert-title {
+  text-align: center;
+}
+.cert-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+.cert-title h2 {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--color-brand);
+}
+.cert-holder {
+  font-size: 1.5rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--color-line-strong);
+  display: inline-block;
+  padding: 0 1rem 0.125rem;
+}
+.cert-grid {
+  display: grid;
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+}
+.cert-field dt {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+.cert-field dd {
+  margin: 0.125rem 0 0;
+}
+.cert-foot {
+  display: grid;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-line);
+}
+.cert-verify {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.cert-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+/* unterschrift links, stempel rechts darüber und leicht überlappend */
+.cert-sign {
+  position: relative;
+  height: 6.5rem;
+  max-width: 20rem;
+}
+.cert-signature {
+  position: absolute;
+  left: 0;
+  bottom: -0.25rem;
+  width: min(15rem, 78%);
+  height: auto;
+  color: var(--color-pen);
+  transform: rotate(-4deg);
+  transform-origin: left bottom;
+}
+.cert-stamp {
+  position: absolute;
+  right: 0;
+  top: -0.5rem;
+  width: 7rem;
+  height: 7rem;
+  color: var(--color-stamp);
+  opacity: 0.9;
+  transform: rotate(-8deg);
+  mix-blend-mode: multiply;
+}
+@media screen {
+  :root[data-mode='dark']:not([data-theme='light']) .cert-stamp {
+    mix-blend-mode: screen;
+  }
+}
+.cert-sign-line {
+  max-width: 20rem;
+  padding-top: 0.375rem;
+  border-top: 1px solid var(--color-ink-soft);
+}
+@media (min-width: 40rem) {
+  .cert-doc:not(.shell-phone *) {
+    padding: 2rem 2.5rem;
+  }
+  .cert-grid:not(.shell-phone *) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .cert-wide:not(.shell-phone *) {
+    grid-column: 1 / -1;
+  }
+  .cert-foot:not(.shell-phone *) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* typenschild-etikett: qr-code links, daten rechts */
+.machine-label {
+  margin: 0;
+  padding: 0.75rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 0.375rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  break-inside: avoid;
+}
+.machine-label dt {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+.machine-label dd {
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* kamera-scan mit zielrahmen */
+.scan-view {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-ink);
+  aspect-ratio: 3 / 4;
+  max-height: 60dvh;
+  width: 100%;
+}
+.scan-view video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scan-frame {
+  position: absolute;
+  inset: 20% 15%;
+  border: 4px solid var(--color-surface);
+  border-radius: 1rem;
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+.scan-hint {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.75rem;
+  text-align: center;
+  color: var(--color-surface);
+  font-weight: 700;
+}
+
+/* wasserzeichen über anleitung, übung und training, lässt sich durchklicken */
+.watermark {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  align-items: center;
+  justify-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  color: var(--color-ink);
+  /* nur als schutz vor abfotografieren, darf text, buttons und 3d-modell nicht stören */
+  opacity: 0.05;
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+.watermark > span {
+  white-space: nowrap;
+  rotate: -24deg;
+}
+.watermark > span::before {
+  content: attr(data-text);
+}
+
+/* gemeinsames siegel, neutral in den app-farben, keine flagge */
+.seal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1.5rem 1rem;
+  border-radius: 1.5rem;
+  border: 4px double var(--color-brand);
+  background: var(--color-surface);
+  text-align: center;
+}
+/* fakten des siegels als zweispaltige tabelle: kurz, auf einen blick */
+.seal-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1rem;
+  width: 100%;
+  margin: 0.75rem 0;
+  padding: 0.75rem 0;
+  border-block: 1px solid var(--color-line);
+  text-align: left;
+}
+.seal-facts dt {
+  color: var(--color-ink-soft);
+}
+.seal-facts dd {
+  margin: 0;
+  font-weight: 600;
+  hyphens: auto;
+}
+
+/* platzhaltervideo für den simulierten call */
+.fake-video {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  /* unten rechts bleibt platz für das eigene bild */
+  min-height: 17rem;
+  border-radius: var(--radius);
+  color: var(--color-surface);
+  text-align: center;
+  padding: 1rem;
+  background: linear-gradient(120deg, var(--color-ink), var(--color-brand), var(--color-ink));
+  background-size: 200% 200%;
+  animation: drift 8s ease-in-out infinite;
+}
+.fake-self {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: 5rem;
+  height: 6rem;
+  border-radius: 0.5rem;
+  border: 2px solid var(--color-surface);
+  background: var(--color-ink);
+}
+@keyframes drift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fake-video {
+    animation: none;
+  }
+}
+
+/* roter rand beim alarm der live-demo */
+.alarm-vignette {
+  box-shadow: inset 0 0 12vmin 2vmin color-mix(in srgb, var(--color-danger) 75%, transparent);
+  animation: alarm-pulse 0.9s ease-in-out infinite;
+}
+@keyframes alarm-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alarm-vignette {
+    animation: none;
+    opacity: 0.8;
+  }
+}
+
+/* zertifikat im druck immer a4 quer */
+@page cert {
+  size: A4 landscape;
+  margin: 8mm;
+}
+
+/* druck: nur der inhalt, zum beispiel die qr-codes */
+/* karte „partner in der nähe“ (leaflet). außerhalb der layer, damit die regeln leaflets eigenes css schlagen */
+.map-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+.map-box {
+  height: 18rem;
+  background: var(--color-canvas);
+  font: inherit;
+}
+.map-box .leaflet-bar.leaflet-control-zoom a {
+  width: var(--tap);
+  height: var(--tap);
+  line-height: var(--tap);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.map-attribution {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  margin: 0;
+  padding: 0.125rem 0.5rem;
+  border-top-left-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.75rem;
+}
+.map-attribution a {
+  color: var(--color-brand);
+  text-decoration: underline;
+}
+.map-pin-hit {
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+}
+.map-pin,
+.map-num {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--color-brand);
+  color: var(--color-brand-ink);
+  font-weight: 700;
+}
+.map-pin {
+  border: 2px solid var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+/* abgelaufenes siegel: neutral grau, die zahl bleibt lesbar */
+.map-pin-off {
+  background: var(--color-neutral-ink);
+  color: var(--color-surface);
+}
+/* eigener partner: größer, mit ring in der markenfarbe */
+.map-pin-own,
+.map-num-own {
+  width: 2.5rem;
+  height: 2.5rem;
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+}
+.map-box .leaflet-popup-content-wrapper,
+.map-box .leaflet-popup-tip {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-md);
+}
+.map-frame .map-box .leaflet-popup-content {
+  margin: 0.75rem 2.75rem 0.75rem 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.map-frame .map-box a.leaflet-popup-close-button {
+  width: var(--tap);
+  height: var(--tap);
+  font-size: 1.5rem;
+  line-height: var(--tap);
+  color: var(--color-ink-soft);
+}
+
+@media print {
+  .cert-doc {
+    page: cert;
+    box-sizing: border-box;
+    width: 281mm;
+    height: 192mm;
+    margin: 0 auto;
+    padding: 9mm 14mm;
+    gap: 4mm;
+    justify-content: space-between;
+    overflow: hidden;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* alle rem-größen schrumpfen gleichmäßig, damit das zertifikat auf eine seite passt */
+  html:has(.cert-doc) {
+    font-size: 12.5px !important;
+  }
+  .cert-title h2 {
+    margin: 1mm 0 2mm;
+  }
+  .cert-holder {
+    font-size: 1.375rem;
+  }
+  /* geltungsbereich über die ganze breite, lernergebnisse und grundlage nebeneinander, daten in drei spalten */
+  .cert-grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 3mm 8mm;
+  }
+  .cert-grid > .cert-field {
+    grid-column: span 2;
+  }
+  .cert-grid > .cert-wide {
+    grid-column: span 3;
+  }
+  .cert-grid > .cert-wide:first-child {
+    grid-column: 1 / -1;
+  }
+  /* im druck oben rechts neben der kennung, damit alles auf eine a4-seite passt */
+  .cert-medal {
+    position: absolute;
+    top: 8mm;
+    right: 14mm;
+    width: 26mm;
+    height: auto;
+  }
+  .cert-stamp {
+    width: 26mm;
+    height: 26mm;
+  }
+  .cert-sign {
+    height: 24mm;
+  }
+  .cert-foot {
+    grid-template-columns: 1fr 1fr;
+  }
+  .shell main {
+    padding: 0 !important;
+  }
+  /* der handyrahmen gilt nur am bildschirm */
+  .shell-phone {
+    max-width: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+  body:has(.shell-phone) {
+    background: #ffffff;
+  }
+  .watermark {
+    opacity: 0.08;
+  }
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body,
+  #root,
+  .shell,
+  .shell main {
+    display: block;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff;
+  }
+  .qr-sheet {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .qr-sheet > li {
+    break-inside: avoid;
+  }
+}
+
+/* maschinenbild in listenzeilen */
+.machine-thumb {
+  width: 4.5rem;
+  height: 3.5rem;
+  flex: none;
+  border-radius: 0.75rem;
+  object-fit: cover;
+  background: var(--color-line);
+}
+/* startseite: flache scan-fläche und kompakte kacheln */
+.hero.hero-compact {
+  min-height: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+.hero-compact .hero-icon {
+  flex: none;
+}
+.hero-compact > span:nth-child(2) {
+  margin-top: 0;
+  padding-right: 2.5rem;
+  text-align: start;
+}
+.hero-compact .hero-arrow {
+  top: 50%;
+  bottom: auto;
+  translate: 0 -50%;
+}
+.home .card {
+  padding: 0.75rem 0.875rem;
+}
+.home [role='group'] .tabular {
+  font-size: 1.5rem;
+}
+
+/* zeichnungen in leerzuständen */
+.empty-art {
+  width: 6rem;
+  height: 5rem;
+  margin-inline: auto;
+  fill: var(--color-surface);
+  stroke: var(--color-ink-soft);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.empty-art .art-ground {
+  fill: var(--color-line);
+  stroke: none;
+  opacity: 0.6;
+}
+.empty-art .art-accent {
+  fill: none;
+  stroke: var(--color-brand);
+  stroke-width: 3.5;
+}
+
+/* startbild: füllt den ganzen schirm, blendet nach gut zwei sekunden aus */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-align: center;
+  transition: opacity 0.4s ease;
+}
+.splash[data-phase='fade'] {
+  opacity: 0;
+  pointer-events: none;
+}
+.splash-body {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  max-width: 22rem;
+}
+.splash-mark {
+  display: grid;
+  place-items: center;
+  width: 8.5rem;
+  height: 8.5rem;
+  border-radius: 999px;
+  background: var(--color-brand-soft);
+  animation: splash-pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.splash-name {
+  margin: 0.5rem 0 0;
+  font-size: 1.875rem;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  animation: splash-rise 0.6s 0.25s ease both;
+}
+.splash-tag {
+  margin: 0;
+  color: var(--color-ink-soft);
+  animation: splash-rise 0.6s 0.4s ease both;
+}
+.splash-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 3.5rem;
+  width: 7rem;
+  height: 4px;
+  margin-left: -3.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-line);
+}
+.splash-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-brand);
+  transform-origin: left;
+  animation: splash-load 2s linear both;
+}
+@keyframes splash-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes splash-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+@keyframes splash-load {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-mark,
+  .splash-name,
+  .splash-tag,
+  .splash-bar::after {
+    animation: none;
+  }
+}
+
+/* bereichsfarben (Fassung B für Deutsch und Englisch, Fassung C für Indonesisch). nur am bildschirm, der druck des
+   zertifikats bleibt unverändert. farben kommen aus --area, --area-soft und --area-ink (gesetzt über data-area) */
+@media screen {
+  /* kachel der übersichten: symbol in einem hellen kreis in der bereichsfarbe, Fassung C zusätzlich ganz getönt */
+  .kpi-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background: var(--area-soft, var(--color-brand-soft));
+    color: var(--area, var(--color-brand));
+  }
+  /* zertifikat-kachel und zertifikatskarte im pass: heller goldgrund, goldener rahmen, zahl in gold */
+  .kpi[data-area='cert'] {
+    background: var(--color-gold-soft);
+    border-color: var(--color-gold);
+  }
+  .kpi[data-area='cert'] .kpi-value {
+    color: var(--color-gold);
+  }
+  .cert-card {
+    border-color: var(--color-gold);
+    border-top-color: var(--color-gold);
+    background: linear-gradient(180deg, var(--color-gold-soft), var(--color-surface) 45%);
+  }
+
+  /* Fassung C (Indonesisch): kacheln ganz in der hellen bereichsfarbe, zahl in der bereichsfarbe, symbol im gefüllten kreis */
+  :root[data-variant='rich'] .kpi {
+    background: var(--area-soft, var(--color-brand-soft));
+    border-color: color-mix(in srgb, var(--area, var(--color-brand)) 30%, transparent);
+  }
+  :root[data-variant='rich'] .kpi .kpi-value {
+    color: var(--area, var(--color-brand));
+  }
+  :root[data-variant='rich'] .kpi .kpi-icon {
+    background: var(--area, var(--color-brand));
+    color: var(--area-ink, var(--color-brand-ink));
+  }
+  /* der große knopf „Maschine scannen“: verlauf von blau zu violett */
+  :root[data-variant='rich'] .home .hero {
+    background: linear-gradient(135deg, var(--color-brand) 0%, var(--color-help) 100%);
+    box-shadow:
+      0 12px 32px color-mix(in srgb, var(--color-help) 28%, transparent),
+      inset 0 1px 0 rgb(255 255 255 / 0.18);
+  }
+  /* „Weiter im Lernpfad“ ganz in petrol mit heller schrift */
+  :root[data-variant='rich'] .next-card {
+    background-color: var(--color-learn);
+    border-color: var(--color-learn);
+    color: var(--color-learn-ink);
+  }
+  :root[data-variant='rich'] .next-card:hover {
+    background-color: color-mix(in srgb, var(--color-learn) 88%, #000000);
+  }
+  :root[data-variant='rich'] .next-card .eyebrow,
+  :root[data-variant='rich'] .next-card .text-ink-soft {
+    color: var(--color-learn-ink);
+  }
+  :root[data-variant='rich'] .next-card .icon-tile {
+    background: var(--color-learn-ink) !important;
+    color: var(--color-learn) !important;
+  }
+  /* aktiver reiter unten: in der bereichsfarbe gefüllt, symbol hell */
+  :root[data-variant='rich'] .tab[aria-current='page'] .tab-pill,
+  :root[data-variant='rich'] .tab[aria-current='page']:hover .tab-pill {
+    background: var(--area, var(--color-brand));
+    color: var(--area-ink, var(--color-brand-ink));
+  }
+}

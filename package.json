@@ -1,0 +1,73 @@
+{
+  "name": "bengkelmeister-prototype",
+  "private": true,
+  "version": "13.2.0",
+  "description": "Step-by-step 3D and VR maintenance guides for technicians in Indonesia",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hussein-da/bengkelmeister.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && npm run build:server && node scripts/copy-lernen.mjs",
+    "build:server": "rolldown server/prod.ts --file dist-server/prod.mjs --platform node --format esm --external ws",
+    "start": "node dist-server/prod.mjs",
+    "preview:prod": "npm run build && npm start",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "sample": "rolldown scripts/make-sample-session.ts --file .tmp/make-sample.mjs --platform node --format esm && node .tmp/make-sample.mjs",
+    "build:pages": "tsc --noEmit && node scripts/build-pages.mjs",
+    "preview:pages": "node scripts/preview-pages.mjs",
+    "relay:check": "node scripts/relay-check.mjs",
+    "model:prepare": "node scripts/prepare-model.mjs",
+    "content:import": "node scripts/import-content.mjs",
+    "bump": "node scripts/bump-version.mjs",
+    "voice": "rolldown scripts/voice.ts --file .tmp/voice.mjs --platform node --format esm --external i18next && node .tmp/voice.mjs"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/xr": "^6.6.32",
+    "i18next": "^27.1.2",
+    "idb": "^8.0.4",
+    "jsqr": "^1.4.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.88.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.1",
+    "three": "^0.187.0",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/leaflet": "^1.9.12",
+    "@types/node": "^26.6.6",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "fake-indexeddb": "^6.2.8",
+    "meshoptimizer": "^1.3.0",
+    "playwright-core": "^1.65.2",
+    "rolldown": "^1.2.19",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.0"
+  }
+}

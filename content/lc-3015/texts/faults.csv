@@ -1,0 +1,4 @@
+symptom_id,symptom_en,symptom_de,cause,what_the_mechanic_does,step
+Hasil potong berduri,Cut edges show burrs,Schnittkanten haben Grat,Worn table slats,Replace a worn table slat,5
+Lembaran tidak rata di meja,Sheet does not lie flat on the table,Blech liegt nicht plan auf,Uneven or bent slat,Replace a worn table slat,7
+Alarm tabrakan kepala potong,Collision alarm of the cutting head,Kollisionsalarm des Schneidkopfs,Slat standing too high,Replace a worn table slat,7

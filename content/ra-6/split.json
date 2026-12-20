@@ -1,0 +1,140 @@
+{
+  "_hinweis": "Rezept für scripts/split-model.mjs. Die Roh-Datei liegt nicht im Repo (prototype/content/raw/ ist ignoriert). Der Sockel bleibt als feste Kulisse, der Netzstecker ist kein Teil des Modells (Grundformen in der Szene). retouch übermalt am Sockel den Namen der Vorlage, ein Zeichen und ein Typenschild mit Strichcode (Farbe, Rauheit und Normalen, Füllfarbe = Median der Fläche).",
+  "source": "content/raw/robot-arm/black_honey_-_robotic_arm.glb",
+  "rotateY": 0,
+  "scale": 1.3,
+  "at": {
+    "x": 0,
+    "z": 0
+  },
+  "retouch": [
+    {
+      "texture": 4,
+      "regions": [
+        [
+          1310,
+          520,
+          430,
+          420,
+          "#100f10"
+        ],
+        [
+          1120,
+          1550,
+          610,
+          180,
+          "#0d0c0d"
+        ],
+        [
+          70,
+          690,
+          270,
+          600,
+          "#141414"
+        ],
+        [
+          1920,
+          1000,
+          330,
+          350,
+          "#1f1a1b"
+        ]
+      ]
+    },
+    {
+      "texture": 5,
+      "regions": [
+        [
+          1310,
+          520,
+          430,
+          420,
+          "#ff7a4b"
+        ],
+        [
+          1120,
+          1550,
+          610,
+          180,
+          "#ff794c"
+        ],
+        [
+          70,
+          690,
+          270,
+          600,
+          "#ff39ff"
+        ],
+        [
+          1920,
+          1000,
+          330,
+          350,
+          "#ff7d04"
+        ]
+      ]
+    },
+    {
+      "texture": 7,
+      "regions": [
+        [
+          1310,
+          520,
+          430,
+          420,
+          "#807ffd"
+        ],
+        [
+          1120,
+          1550,
+          610,
+          180,
+          "#8180f8"
+        ],
+        [
+          70,
+          690,
+          270,
+          600,
+          "#807fff"
+        ],
+        [
+          1920,
+          1000,
+          330,
+          350,
+          "#807fff"
+        ]
+      ]
+    }
+  ],
+  "parts": {
+    "shoulder": [
+      "^Object_(102|104|120|98|92)$"
+    ],
+    "upper-arm": [
+      "^Object_(82|94|100|76|108|118|128|86)$"
+    ],
+    "elbow": [
+      "^Object_(66|116|96|88|112|130|106|70|84)$"
+    ],
+    "forearm": [
+      "^Object_(114|90|74|68|72)$"
+    ],
+    "wrist": [
+      "^Object_(126|10|8|38)$"
+    ],
+    "cable": [
+      "^Object_(48|50|52|54|58|60)$"
+    ],
+    "adapter": [
+      "^Object_(36|4|40|56|44|46|42|12)$"
+    ],
+    "body": [
+      "^Object_(22|34|6)$"
+    ],
+    "fingers": [
+      "^Object_(24|16|32|26|28|30|18|14|20)$"
+    ]
+  }
+}

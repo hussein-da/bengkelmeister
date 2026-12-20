@@ -1,0 +1,50 @@
+{
+  "_hinweis": "Rezept für scripts/split-model.mjs. Die Roh-Datei liegt nicht im Repo (prototype/content/raw/ ist ignoriert). Einheit des Modells ist mm, daher scale 0.00035 (mm in m, auf 35 %). drop entfernt die Schriftzüge aus Geometrie (Hersteller und Produktname), Text007 ist ein Schriftzug, der aus dem Blech auf dem Tisch geschnitten ist, Rectangle003_05/06 ein Emblem an der linken Seitenwand. retouch färbt den Bildschirm des Bedienpults einheitlich dunkel (Maschine im Leerlauf): die Vorlage zeigte ein fremdes Lasershow-Programm mit Produktnamen. Der Netzstecker ist kein Teil des Modells (Grundformen in der Szene).",
+  "source": "content/raw/ventis/ventis_3015_aj.glb",
+  "rotateY": 0,
+  "scale": 0.00035,
+  "at": {
+    "x": 0,
+    "z": 0
+  },
+  "drop": [
+    "^Line010_0[56][ _]",
+    "^Line011_0[56][ _]",
+    "^Text007_",
+    "^Rectangle003_0[56][ _]"
+  ],
+  "retouch": [
+    {
+      "texture": 0,
+      "regions": [
+        [
+          0,
+          0,
+          2048,
+          1024,
+          "#0f151c"
+        ]
+      ]
+    }
+  ],
+  "parts": {
+    "door": [
+      "^Line011_(01|04)[ _]"
+    ],
+    "gantry": [
+      "^(Rectangle187|Box032)_"
+    ],
+    "slat": [
+      "^Rectangle133_CUTS"
+    ],
+    "cabinet": [
+      "^(Box018|Box019|Box021|Box022|Box023|Box024|Box025)_"
+    ],
+    "pendant": [
+      "^(Rectangle07[5-9]|Rectangle08[0-6]|Object003_L|Circle01[12]|Line006|Line021|Box01[67])_"
+    ],
+    "door-r": [
+      "^Line010_01[ _]"
+    ]
+  }
+}

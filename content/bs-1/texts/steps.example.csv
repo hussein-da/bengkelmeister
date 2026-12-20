@@ -1,0 +1,3 @@
+step,title_id,text_id,safety_id,title_en,text_en,safety_en,part,tool,proof,minutes,common_mistake
+1,Cabut steker listrik dan amankan,Matikan mesin. Cabut steker listrik dan letakkan di tempat yang ditandai.,Peringatan: permukaan panas. Sentuh blok pemanas hanya jika sudah dingin.,Pull the mains plug and secure it,Switch the machine off. Pull the mains plug and put it in the marked place.,Warning: hot surface. Only touch the heating block when it is cold.,plug,,yes,1,Plug left in the socket
+2,Lepaskan penutup depan,Lepaskan penutup dan letakkan di meja.,,Remove the front cover,Loosen the cover and put it on the table.,,cover,screwdriver,no,2,

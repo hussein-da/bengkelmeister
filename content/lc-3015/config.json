@@ -1,0 +1,272 @@
+{
+  "_hinweis": "Pflegt das Team. Positionen in Metern, y nach oben, vorne ist +z. Die Mitten der Teile stammen aus scripts/split-model.mjs (siehe split.json). Danach: node scripts/import-content.mjs lc-3015",
+  "id": "lc-3015",
+  "serial": "LC3-2022-00061",
+  "faultPrefix": "LC",
+  "name": {
+    "en": "LC-3015",
+    "id": "LC-3015",
+    "de": "LC-3015"
+  },
+  "type": {
+    "en": "Fibre laser cutting machine",
+    "id": "Mesin potong laser serat",
+    "de": "Faserlaser-Schneidanlage"
+  },
+  "modelOptions": {
+    "lit": true,
+    "maxMetal": 0.3
+  },
+  "instruction": {
+    "id": "lc-3015-slat",
+    "title": {
+      "en": "Replace a worn table slat",
+      "id": "Ganti bilah meja yang aus",
+      "de": "Verschlissene Tischlamelle wechseln"
+    },
+    "category": "B",
+    "requiredLevel": 2,
+    "redLine": false
+  },
+  "backdrop": {
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotationY": 0,
+    "scale": 1
+  },
+  "partNames": {
+    "plug": "lc_plug",
+    "steker": "lc_plug",
+    "door": "lc_door",
+    "door-r": "lc_door_r",
+    "gantry": "lc_gantry",
+    "slat": "lc_slat",
+    "cabinet": "lc_cabinet",
+    "pendant": "lc_pendant"
+  },
+  "parts": {
+    "lc_plug": {
+      "position": [
+        1.45,
+        0.3,
+        0.51
+      ],
+      "camera": {
+        "position": [
+          1.755,
+          0.429,
+          1.373
+        ],
+        "target": [
+          1.375,
+          0.175,
+          0.68
+        ]
+      }
+    },
+    "lc_door": {
+      "position": [
+        -0.575,
+        0.551,
+        0.499
+      ],
+      "camera": {
+        "position": [
+          -0.1,
+          0.95,
+          1.9
+        ],
+        "target": [
+          -0.575,
+          0.551,
+          0.499
+        ]
+      }
+    },
+    "lc_door_r": {
+      "position": [
+        0.537,
+        0.551,
+        0.51
+      ],
+      "camera": {
+        "position": [
+          0.9,
+          0.95,
+          1.9
+        ],
+        "target": [
+          0.537,
+          0.551,
+          0.51
+        ]
+      }
+    },
+    "lc_gantry": {
+      "position": [
+        0.807,
+        0.481,
+        0.009
+      ],
+      "camera": {
+        "position": [
+          1.25,
+          1.05,
+          1.5
+        ],
+        "target": [
+          0.807,
+          0.481,
+          0.009
+        ]
+      }
+    },
+    "lc_slat": {
+      "position": [
+        -0.656,
+        0.345,
+        0.009
+      ],
+      "camera": {
+        "position": [
+          -0.35,
+          1.05,
+          1.45
+        ],
+        "target": [
+          -0.656,
+          0.345,
+          0.009
+        ]
+      }
+    },
+    "lc_cabinet": {
+      "position": [
+        1.484,
+        0.533,
+        -0.055
+      ],
+      "camera": {
+        "position": [
+          2.339,
+          1.103,
+          1.503
+        ],
+        "target": [
+          1.484,
+          0.533,
+          -0.055
+        ]
+      }
+    },
+    "lc_pendant": {
+      "position": [
+        -1.456,
+        0.44,
+        0.419
+      ],
+      "camera": {
+        "position": [
+          -0.916,
+          0.8,
+          1.403
+        ],
+        "target": [
+          -1.456,
+          0.44,
+          0.419
+        ]
+      }
+    }
+  },
+  "lockout": {
+    "plugTarget": [
+      1.3,
+      0.05,
+      0.85
+    ]
+  },
+  "moves": {
+    "1": [
+      {
+        "part": "lc_plug",
+        "to": [
+          1.3,
+          0.05,
+          0.85
+        ]
+      }
+    ],
+    "3": [
+      {
+        "part": "lc_door",
+        "to": [
+          -0.575,
+          1.55,
+          0.62
+        ]
+      },
+      {
+        "part": "lc_door_r",
+        "to": [
+          0.537,
+          1.55,
+          0.62
+        ]
+      }
+    ],
+    "4": [
+      {
+        "part": "lc_gantry",
+        "to": [
+          1.12,
+          0.481,
+          0.009
+        ]
+      }
+    ],
+    "5": [
+      {
+        "part": "lc_slat",
+        "to": [
+          -0.656,
+          0.9,
+          0.95
+        ]
+      }
+    ],
+    "7": [
+      {
+        "part": "lc_slat",
+        "home": true
+      }
+    ],
+    "8": [
+      {
+        "part": "lc_gantry",
+        "home": true
+      }
+    ],
+    "9": [
+      {
+        "part": "lc_door",
+        "home": true
+      },
+      {
+        "part": "lc_door_r",
+        "home": true
+      },
+      {
+        "part": "lc_plug",
+        "home": true
+      }
+    ]
+  },
+  "tools": {
+    "2": "meter",
+    "6": "cloth"
+  }
+}

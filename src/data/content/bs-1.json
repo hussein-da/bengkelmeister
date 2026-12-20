@@ -1,0 +1,1188 @@
+{
+  "_hinweis": "Erzeugt von scripts/import-content.mjs am 2026-12-07. Nicht von Hand pflegen, sondern content/bs-1/ ändern und neu importieren.",
+  "id": "bs-1",
+  "serial": "BS1-2021-00088",
+  "placeholder": false,
+  "name": {
+    "en": "BS-1 (Workshop Bandung)",
+    "id": "BS-1 (Bengkel Bandung)",
+    "de": "BS-1 (Werkstatt Bandung)"
+  },
+  "type": {
+    "en": "Coil-fed sheet metal line",
+    "id": "Lini pelat logam dengan gulungan (coil)",
+    "de": "Blechlinie mit Coil-Einzug"
+  },
+  "model": {
+    "src": "models/bs-1.glb?v=bce179a1",
+    "parts": {
+      "bs_ptfe_belt": "models/bs-1-belt.glb?v=2a5cc43e",
+      "bs_controller": "models/bs-1-cabinet.glb?v=2b391e99",
+      "bs_cover": "models/bs-1-cover.glb?v=7d0aa420",
+      "bs_cooler": "models/bs-1-fan.glb?v=60a412a1",
+      "bs_conveyor": "models/bs-1-feeder.glb?v=246343bc",
+      "bs_heater": "models/bs-1-motor.glb?v=5833a69a",
+      "bs_plug": "models/bs-1-plug.glb?v=c5e3d5c3"
+    },
+    "bytes": 4219348
+  },
+  "backdrop": {
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotationY": 0,
+    "scale": 1
+  },
+  "parts": {
+    "bs_plug": {
+      "position": [
+        0.633,
+        0.156,
+        0.822
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          0.386,
+          0.63,
+          1.446
+        ],
+        "target": [
+          0.707,
+          0.103,
+          0.996
+        ]
+      }
+    },
+    "bs_cover": {
+      "position": [
+        0.758,
+        0.587,
+        0.962
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          1.433,
+          1.037,
+          2.192
+        ],
+        "target": [
+          0.758,
+          0.587,
+          0.962
+        ]
+      }
+    },
+    "bs_ptfe_belt": {
+      "position": [
+        -0.262,
+        0.525,
+        0.743
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          0.458,
+          1.005,
+          2.055
+        ],
+        "target": [
+          -0.262,
+          0.525,
+          0.743
+        ]
+      }
+    },
+    "bs_heater": {
+      "position": [
+        0.246,
+        0.203,
+        1.058
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          0.741,
+          0.533,
+          1.96
+        ],
+        "target": [
+          0.246,
+          0.203,
+          1.058
+        ]
+      }
+    },
+    "bs_cooler": {
+      "position": [
+        0.246,
+        0.182,
+        1.386
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          0.606,
+          0.422,
+          2.042
+        ],
+        "target": [
+          0.246,
+          0.182,
+          1.386
+        ]
+      }
+    },
+    "bs_conveyor": {
+      "position": [
+        0.24,
+        0.505,
+        -0.104
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          -0.45,
+          1.05,
+          0.95
+        ],
+        "target": [
+          0.24,
+          0.505,
+          -0.104
+        ]
+      }
+    },
+    "bs_controller": {
+      "position": [
+        0.886,
+        0.605,
+        0.814
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          1.606,
+          1.085,
+          2.126
+        ],
+        "target": [
+          0.886,
+          0.605,
+          0.814
+        ]
+      }
+    }
+  },
+  "lockout": {
+    "plugTarget": [
+      0.78,
+      0.05,
+      1.17
+    ]
+  },
+  "tools": {
+    "bs-1-belt/s3": "meter",
+    "bs-1-belt/s4": "hex_key",
+    "bs-1-belt/s6": "cloth",
+    "bs-1-belt/s8": "hex_key",
+    "bs-1-contactor/s3": "meter"
+  },
+  "faults": [
+    {
+      "code": "BS-01",
+      "title": {
+        "en": "Belt squeals while the machine runs",
+        "id": "Sabuk berdecit saat mesin jalan",
+        "de": "Riemen quietscht im Betrieb"
+      },
+      "instructionId": "bs-1-belt"
+    },
+    {
+      "code": "BS-02",
+      "title": {
+        "en": "Motor runs but the coil does not turn",
+        "id": "Motor berputar tetapi gulungan tidak bergerak",
+        "de": "Motor läuft, aber der Coil bewegt sich nicht"
+      },
+      "instructionId": "bs-1-belt"
+    },
+    {
+      "code": "BS-03",
+      "title": {
+        "en": "Sheet feeds in crooked",
+        "id": "Lembaran masuk tidak lurus",
+        "de": "Blech läuft schief ein"
+      },
+      "instructionId": "bs-1-belt"
+    }
+  ],
+  "instructions": [
+    {
+      "formatVersion": 2,
+      "id": "bs-1-belt",
+      "machineId": "bs-1",
+      "category": "B",
+      "requiredLevel": 2,
+      "redLine": false,
+      "title": {
+        "en": "Replace the drive belt",
+        "id": "Ganti sabuk penggerak",
+        "de": "Antriebsriemen wechseln"
+      },
+      "source": "builtin",
+      "review": "draft",
+      "author": "Jonas Weber",
+      "translationSimulated": false,
+      "placeholder": false,
+      "createdAt": "2026-12-07T15:00:37.954Z",
+      "steps": [
+        {
+          "id": "s1",
+          "part": "bs_plug",
+          "title": {
+            "en": "Pull the mains plug and secure it",
+            "id": "Cabut steker listrik dan amankan",
+            "de": "Netzstecker ziehen und sichern"
+          },
+          "text": {
+            "en": "Press the stop button. Pull the mains plug and put it in the marked place.",
+            "id": "Tekan tombol stop. Cabut steker listrik dan letakkan di tempat yang ditandai.",
+            "de": "Stopptaste drücken. Netzstecker ziehen und an der markierten Stelle ablegen."
+          },
+          "safety": {
+            "en": "Warning: moving drive. Never reach into the belt while the plug is connected.",
+            "id": "Peringatan: sabuk dan puli bisa bergerak. Jangan sentuh sabuk selama steker masih tercolok.",
+            "de": "Warnung: laufender Antrieb. Nie in den Riemen greifen, solange der Stecker steckt."
+          },
+          "lockout": true,
+          "camera": {
+            "position": [
+              0.386,
+              0.63,
+              1.446
+            ],
+            "target": [
+              0.707,
+              0.103,
+              0.996
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "bs_plug",
+              "position": [
+                0.633,
+                0.156,
+                0.822
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "bs_plug",
+              "position": [
+                0.78,
+                0.05,
+                1.17
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "part": "bs_cover",
+          "title": {
+            "en": "Open the cabinet door",
+            "id": "Buka pintu panel",
+            "de": "Schaltschranktür öffnen"
+          },
+          "text": {
+            "en": "Unlock the cabinet door and swing it open to the side.",
+            "id": "Buka kunci pintu panel, lalu ayunkan pintunya ke samping.",
+            "de": "Schaltschranktür aufschließen und zur Seite öffnen."
+          },
+          "camera": {
+            "position": [
+              1.433,
+              1.037,
+              2.192
+            ],
+            "target": [
+              0.758,
+              0.587,
+              0.962
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "bs_cover",
+              "position": [
+                0.758,
+                0.587,
+                0.962
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "bs_cover",
+              "position": [
+                1.35,
+                0.6,
+                1.35
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "part": "bs_controller",
+          "title": {
+            "en": "Check that nothing is live",
+            "id": "Pastikan tidak ada tegangan",
+            "de": "Spannungsfreiheit prüfen"
+          },
+          "text": {
+            "en": "Measure at every motor terminal with the meter. Each reading must be 0 V.",
+            "id": "Ukur semua terminal motor dengan alat ukur. Semua hasil harus 0 V.",
+            "de": "Mit dem Messgerät an allen Motorklemmen messen. Die Anzeige muss überall 0 V zeigen."
+          },
+          "safety": {
+            "en": "Danger: if the meter shows a voltage, stop and call your shift leader.",
+            "id": "Bahaya: jika alat ukur menunjukkan tegangan, berhenti dan panggil kepala shift.",
+            "de": "Gefahr: Zeigt das Messgerät Spannung, sofort aufhören und den Schichtleiter rufen."
+          },
+          "critical": true,
+          "camera": {
+            "position": [
+              1.606,
+              1.085,
+              2.126
+            ],
+            "target": [
+              0.886,
+              0.605,
+              0.814
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": []
+        },
+        {
+          "id": "s4",
+          "part": "bs_heater",
+          "title": {
+            "en": "Loosen the motor mount",
+            "id": "Kendurkan dudukan motor",
+            "de": "Motorhalterung lösen"
+          },
+          "text": {
+            "en": "Loosen the four motor mount screws with the hex key, but do not take them out. The motor can then slide.",
+            "id": "Kendurkan keempat baut dudukan motor dengan kunci L, tetapi jangan dilepas. Setelah itu motor bisa digeser.",
+            "de": "Die vier Schrauben der Motorhalterung mit dem Innensechskantschlüssel lösen, aber nicht herausdrehen. Der Motor lässt sich dann verschieben."
+          },
+          "camera": {
+            "position": [
+              0.741,
+              0.533,
+              1.96
+            ],
+            "target": [
+              0.246,
+              0.203,
+              1.058
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": []
+        },
+        {
+          "id": "s5",
+          "part": "bs_ptfe_belt",
+          "title": {
+            "en": "Take off the old belt",
+            "id": "Lepas sabuk lama",
+            "de": "Alten Riemen abnehmen"
+          },
+          "text": {
+            "en": "Slide the motor towards the large pulley and lift the old belt off both pulleys.",
+            "id": "Geser motor ke arah puli besar dan angkat sabuk lama dari kedua puli.",
+            "de": "Motor zur großen Riemenscheibe schieben und den alten Riemen von beiden Scheiben heben."
+          },
+          "camera": {
+            "position": [
+              0.458,
+              1.005,
+              2.055
+            ],
+            "target": [
+              -0.262,
+              0.525,
+              0.743
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "bs_ptfe_belt",
+              "position": [
+                -0.262,
+                0.525,
+                0.743
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "bs_ptfe_belt",
+              "position": [
+                -0.262,
+                0.525,
+                1.55
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "part": "bs_heater",
+          "title": {
+            "en": "Clean the pulleys",
+            "id": "Bersihkan puli",
+            "de": "Riemenscheiben reinigen"
+          },
+          "text": {
+            "en": "Wipe both pulleys with a dry cloth. Check the grooves for cracks and rust.",
+            "id": "Lap kedua puli dengan kain kering. Periksa apakah ada retak atau karat di alurnya.",
+            "de": "Beide Riemenscheiben mit einem trockenen Tuch abwischen. Rillen auf Risse und Rost prüfen."
+          },
+          "critical": true,
+          "camera": {
+            "position": [
+              0.741,
+              0.533,
+              1.96
+            ],
+            "target": [
+              0.246,
+              0.203,
+              1.058
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": []
+        },
+        {
+          "id": "s7",
+          "part": "bs_ptfe_belt",
+          "title": {
+            "en": "Fit the new belt",
+            "id": "Pasang sabuk baru",
+            "de": "Neuen Riemen auflegen"
+          },
+          "text": {
+            "en": "Put the new belt in the grooves of both pulleys. It must sit straight.",
+            "id": "Pasang sabuk baru pada alur kedua puli. Sabuk harus lurus.",
+            "de": "Den neuen Riemen in die Rillen beider Scheiben legen. Er muss gerade sitzen."
+          },
+          "camera": {
+            "position": [
+              0.458,
+              1.005,
+              2.055
+            ],
+            "target": [
+              -0.262,
+              0.525,
+              0.743
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "bs_ptfe_belt",
+              "position": [
+                -0.262,
+                0.525,
+                1.55
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "bs_ptfe_belt",
+              "position": [
+                -0.262,
+                0.525,
+                0.743
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s8",
+          "part": "bs_heater",
+          "title": {
+            "en": "Tension the belt and tighten the mount",
+            "id": "Kencangkan sabuk dan dudukan",
+            "de": "Riemen spannen, Halterung festziehen"
+          },
+          "text": {
+            "en": "Slide the motor back until the belt gives a little under your thumb. Tighten the four screws.",
+            "id": "Geser motor kembali sampai sabuk kencang dan hanya melentur sedikit saat ditekan ibu jari. Kencangkan keempat baut.",
+            "de": "Motor zurückschieben, bis der Riemen unter dem Daumen leicht nachgibt. Die vier Schrauben festziehen."
+          },
+          "camera": {
+            "position": [
+              0.741,
+              0.533,
+              1.96
+            ],
+            "target": [
+              0.246,
+              0.203,
+              1.058
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": []
+        },
+        {
+          "id": "s9",
+          "part": "bs_plug",
+          "title": {
+            "en": "Close the door, plug in and test",
+            "id": "Tutup pintu, colokkan steker, uji coba",
+            "de": "Tür schließen, Probelauf starten"
+          },
+          "text": {
+            "en": "Close the cabinet door and plug the machine back in. Start it and listen: the belt must run quietly.",
+            "id": "Tutup pintu panel dan colokkan steker kembali. Nyalakan mesin dan dengarkan: sabuk harus berputar halus, tanpa bunyi kasar.",
+            "de": "Schaltschranktür schließen und Netzstecker wieder einstecken. Maschine starten und hinhören: Der Riemen muss ruhig laufen."
+          },
+          "safety": {
+            "en": "Warning: keep hands and clothing away from the belt during the test run.",
+            "id": "Peringatan: jauhkan tangan dan pakaian dari sabuk saat uji coba.",
+            "de": "Warnung: Beim Probelauf Hände und Kleidung vom Riemen fernhalten."
+          },
+          "critical": true,
+          "camera": {
+            "position": [
+              0.386,
+              0.63,
+              1.446
+            ],
+            "target": [
+              0.707,
+              0.103,
+              0.996
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "bs_cover",
+              "position": [
+                1.35,
+                0.6,
+                1.35
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "bs_cover",
+              "position": [
+                0.758,
+                0.587,
+                0.962
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 0,
+              "part": "bs_plug",
+              "position": [
+                0.78,
+                0.05,
+                1.17
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "bs_plug",
+              "position": [
+                0.633,
+                0.156,
+                0.822
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 2,
+      "id": "bs-1-contactor",
+      "machineId": "bs-1",
+      "category": "C",
+      "requiredLevel": 3,
+      "redLine": false,
+      "title": {
+        "en": "Replace the motor contactor in the cabinet",
+        "id": "Ganti kontaktor motor di panel",
+        "de": "Motorschütz im Schaltschrank tauschen"
+      },
+      "source": "builtin",
+      "review": "draft",
+      "author": "Jonas Weber",
+      "translationSimulated": false,
+      "placeholder": false,
+      "createdAt": "2026-12-07T15:00:37.954Z",
+      "steps": [
+        {
+          "id": "s1",
+          "part": "bs_plug",
+          "title": {
+            "en": "Pull the mains plug and secure it",
+            "id": "Cabut steker listrik dan amankan",
+            "de": "Netzstecker ziehen und sichern"
+          },
+          "text": {
+            "en": "Press the stop button. Pull the mains plug and put it in the marked place.",
+            "id": "Tekan tombol stop. Cabut steker listrik dan letakkan di tempat yang ditandai.",
+            "de": "Stopptaste drücken. Netzstecker ziehen und an der markierten Stelle ablegen."
+          },
+          "safety": {
+            "en": "Danger: the cabinet carries mains voltage while the plug is in.",
+            "id": "Bahaya: panel bertegangan listrik selama steker masih terpasang.",
+            "de": "Gefahr: Im Schaltschrank liegt Netzspannung an, solange der Stecker steckt."
+          },
+          "lockout": true,
+          "camera": {
+            "position": [
+              0.386,
+              0.63,
+              1.446
+            ],
+            "target": [
+              0.707,
+              0.103,
+              0.996
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "bs_plug",
+              "position": [
+                0.633,
+                0.156,
+                0.822
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "bs_plug",
+              "position": [
+                0.78,
+                0.05,
+                1.17
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "part": "bs_cover",
+          "title": {
+            "en": "Open the cabinet door",
+            "id": "Buka pintu panel",
+            "de": "Schaltschranktür öffnen"
+          },
+          "text": {
+            "en": "Unlock the door and swing it open to the side.",
+            "id": "Buka kunci pintu panel, lalu ayunkan pintunya ke samping.",
+            "de": "Tür aufschließen und zur Seite öffnen."
+          },
+          "camera": {
+            "position": [
+              1.433,
+              1.037,
+              2.192
+            ],
+            "target": [
+              0.758,
+              0.587,
+              0.962
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "bs_cover",
+              "position": [
+                0.758,
+                0.587,
+                0.962
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "bs_cover",
+              "position": [
+                1.35,
+                0.6,
+                1.35
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "part": "bs_controller",
+          "title": {
+            "en": "Check that nothing is live",
+            "id": "Pastikan tidak ada tegangan",
+            "de": "Spannungsfreiheit prüfen"
+          },
+          "text": {
+            "en": "Measure at the terminals of the motor contactor. The display must show 0 V.",
+            "id": "Ukur di terminal kontaktor motor. Layar harus menunjukkan 0 V.",
+            "de": "An den Klemmen des Motorschützes messen. Die Anzeige muss 0 V zeigen."
+          },
+          "safety": {
+            "en": "Danger: if the meter shows a voltage, stop and call your shift leader.",
+            "id": "Bahaya: jika alat ukur menunjukkan tegangan, berhenti dan panggil kepala shift.",
+            "de": "Gefahr: Zeigt das Messgerät Spannung, sofort aufhören und den Schichtleiter rufen."
+          },
+          "critical": true,
+          "camera": {
+            "position": [
+              1.606,
+              1.085,
+              2.126
+            ],
+            "target": [
+              0.886,
+              0.605,
+              0.814
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": []
+        },
+        {
+          "id": "s4",
+          "part": "bs_controller",
+          "title": {
+            "en": "Photograph the wiring",
+            "id": "Foto kabel",
+            "de": "Verdrahtung fotografieren"
+          },
+          "text": {
+            "en": "Take a photo of all wires on the contactor before you loosen them. Later, the photo shows where each wire goes.",
+            "id": "Foto semua kabel di kontaktor sebelum dilepas. Foto ini jadi patokan posisi kabel saat dipasang kembali.",
+            "de": "Alle Leitungen am Schütz vor dem Lösen fotografieren. Das Foto zeigt später, wohin jede Leitung gehört."
+          },
+          "critical": true,
+          "camera": {
+            "position": [
+              1.606,
+              1.085,
+              2.126
+            ],
+            "target": [
+              0.886,
+              0.605,
+              0.814
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": []
+        },
+        {
+          "id": "s5",
+          "part": "bs_controller",
+          "title": {
+            "en": "Disconnect the wires",
+            "id": "Lepas kabel",
+            "de": "Leitungen lösen"
+          },
+          "text": {
+            "en": "Loosen the terminal screws and pull the wires off. Do not bend the wires.",
+            "id": "Kendurkan baut terminal dan cabut kabelnya. Jangan bengkokkan kabel.",
+            "de": "Klemmschrauben lösen und die Leitungen abziehen. Die Leitungen nicht verbiegen."
+          },
+          "camera": {
+            "position": [
+              1.606,
+              1.085,
+              2.126
+            ],
+            "target": [
+              0.886,
+              0.605,
+              0.814
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": []
+        },
+        {
+          "id": "s6",
+          "part": "bs_controller",
+          "title": {
+            "en": "Remove the old contactor",
+            "id": "Lepas kontaktor lama",
+            "de": "Altes Schütz abnehmen"
+          },
+          "text": {
+            "en": "Pull the contactor off the mounting rail. Keep the old contactor for the inspection.",
+            "id": "Lepas kontaktor dari rel DIN. Simpan kontaktor lama untuk pemeriksaan.",
+            "de": "Schütz von der Tragschiene abziehen. Das alte Schütz für die Kontrolle aufheben."
+          },
+          "camera": {
+            "position": [
+              1.606,
+              1.085,
+              2.126
+            ],
+            "target": [
+              0.886,
+              0.605,
+              0.814
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": []
+        },
+        {
+          "id": "s7",
+          "part": "bs_controller",
+          "title": {
+            "en": "Fit and wire the new contactor",
+            "id": "Pasang kontaktor baru",
+            "de": "Neues Schütz einsetzen und anklemmen"
+          },
+          "text": {
+            "en": "Snap the new contactor onto the rail and connect each wire as in the photo. Take a photo of the part number.",
+            "id": "Kaitkan kontaktor baru ke rel sampai berbunyi klik, lalu sambungkan setiap kabel sesuai foto. Foto nomor suku cadangnya.",
+            "de": "Neues Schütz auf die Schiene setzen, bis es einrastet, und jede Leitung nach dem Foto anklemmen. Die Teilenummer fotografieren."
+          },
+          "critical": true,
+          "camera": {
+            "position": [
+              1.606,
+              1.085,
+              2.126
+            ],
+            "target": [
+              0.886,
+              0.605,
+              0.814
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": []
+        },
+        {
+          "id": "s8",
+          "part": "bs_cover",
+          "title": {
+            "en": "Close the door",
+            "id": "Tutup pintu panel",
+            "de": "Tür schließen"
+          },
+          "text": {
+            "en": "Close and lock the cabinet door.",
+            "id": "Tutup dan kunci pintu panel.",
+            "de": "Schaltschranktür schließen und abschließen."
+          },
+          "camera": {
+            "position": [
+              1.433,
+              1.037,
+              2.192
+            ],
+            "target": [
+              0.758,
+              0.587,
+              0.962
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "bs_cover",
+              "position": [
+                1.35,
+                0.6,
+                1.35
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "bs_cover",
+              "position": [
+                0.758,
+                0.587,
+                0.962
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s9",
+          "part": "bs_heater",
+          "title": {
+            "en": "Test run: check the direction",
+            "id": "Uji coba: cek arah putaran",
+            "de": "Probelauf: Drehrichtung prüfen"
+          },
+          "text": {
+            "en": "Plug in and start the machine briefly. The motor must turn in the direction of the arrow.",
+            "id": "Colokkan steker dan jalankan mesin sebentar. Motor harus berputar searah panah.",
+            "de": "Netzstecker einstecken und die Maschine kurz starten. Der Motor muss in Pfeilrichtung laufen."
+          },
+          "safety": {
+            "en": "Warning: keep your hands away from the belt during the test run.",
+            "id": "Peringatan: jauhkan tangan dari sabuk selama uji coba.",
+            "de": "Warnung: Während des Probelaufs nicht an den Riemen greifen."
+          },
+          "critical": true,
+          "camera": {
+            "position": [
+              0.741,
+              0.533,
+              1.96
+            ],
+            "target": [
+              0.246,
+              0.203,
+              1.058
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "bs_plug",
+              "position": [
+                0.78,
+                0.05,
+                1.17
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "bs_plug",
+              "position": [
+                0.633,
+                0.156,
+                0.822
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "src": "models/bs-1-belt.glb?v=2a5cc43e",
+      "bytes": 337776
+    },
+    {
+      "src": "models/bs-1-cabinet.glb?v=2b391e99",
+      "bytes": 441300
+    },
+    {
+      "src": "models/bs-1-cover.glb?v=7d0aa420",
+      "bytes": 340880
+    },
+    {
+      "src": "models/bs-1-fan.glb?v=60a412a1",
+      "bytes": 346840
+    },
+    {
+      "src": "models/bs-1-feeder.glb?v=246343bc",
+      "bytes": 457624
+    },
+    {
+      "src": "models/bs-1-motor.glb?v=5833a69a",
+      "bytes": 416724
+    },
+    {
+      "src": "models/bs-1-plug.glb?v=c5e3d5c3",
+      "bytes": 336128
+    },
+    {
+      "src": "models/bs-1.glb?v=bce179a1",
+      "bytes": 4219348
+    }
+  ]
+}

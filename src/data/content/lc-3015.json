@@ -1,0 +1,895 @@
+{
+  "_hinweis": "Erzeugt von scripts/import-content.mjs am 2026-12-07. Nicht von Hand pflegen, sondern content/lc-3015/ ändern und neu importieren.",
+  "id": "lc-3015",
+  "serial": "LC3-2022-00061",
+  "placeholder": false,
+  "name": {
+    "en": "LC-3015",
+    "id": "LC-3015",
+    "de": "LC-3015"
+  },
+  "type": {
+    "en": "Fibre laser cutting machine",
+    "id": "Mesin potong laser serat",
+    "de": "Faserlaser-Schneidanlage"
+  },
+  "model": {
+    "src": "models/lc-3015.glb?v=cd97bbb9",
+    "parts": {
+      "lc_cabinet": "models/lc-3015-cabinet.glb?v=d6438731",
+      "lc_door_r": "models/lc-3015-door-r.glb?v=da698121",
+      "lc_door": "models/lc-3015-door.glb?v=7cf7bb25",
+      "lc_gantry": "models/lc-3015-gantry.glb?v=13c8681a",
+      "lc_pendant": "models/lc-3015-pendant.glb?v=23424a53",
+      "lc_slat": "models/lc-3015-slat.glb?v=2def64aa"
+    },
+    "bytes": 2315180
+  },
+  "backdrop": {
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotationY": 0,
+    "scale": 1
+  },
+  "parts": {
+    "lc_plug": {
+      "position": [
+        1.45,
+        0.3,
+        0.51
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          1.755,
+          0.429,
+          1.373
+        ],
+        "target": [
+          1.375,
+          0.175,
+          0.68
+        ]
+      }
+    },
+    "lc_door": {
+      "position": [
+        -0.575,
+        0.551,
+        0.499
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          -0.1,
+          0.95,
+          1.9
+        ],
+        "target": [
+          -0.575,
+          0.551,
+          0.499
+        ]
+      }
+    },
+    "lc_door_r": {
+      "position": [
+        0.537,
+        0.551,
+        0.51
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          0.9,
+          0.95,
+          1.9
+        ],
+        "target": [
+          0.537,
+          0.551,
+          0.51
+        ]
+      }
+    },
+    "lc_gantry": {
+      "position": [
+        0.807,
+        0.481,
+        0.009
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          1.25,
+          1.05,
+          1.5
+        ],
+        "target": [
+          0.807,
+          0.481,
+          0.009
+        ]
+      }
+    },
+    "lc_slat": {
+      "position": [
+        -0.656,
+        0.345,
+        0.009
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          -0.35,
+          1.05,
+          1.45
+        ],
+        "target": [
+          -0.656,
+          0.345,
+          0.009
+        ]
+      }
+    },
+    "lc_cabinet": {
+      "position": [
+        1.484,
+        0.533,
+        -0.055
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          2.339,
+          1.103,
+          1.503
+        ],
+        "target": [
+          1.484,
+          0.533,
+          -0.055
+        ]
+      }
+    },
+    "lc_pendant": {
+      "position": [
+        -1.456,
+        0.44,
+        0.419
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          -0.916,
+          0.8,
+          1.403
+        ],
+        "target": [
+          -1.456,
+          0.44,
+          0.419
+        ]
+      }
+    }
+  },
+  "lockout": {
+    "plugTarget": [
+      1.3,
+      0.05,
+      0.85
+    ]
+  },
+  "tools": {
+    "lc-3015-slat/s2": "meter",
+    "lc-3015-slat/s6": "cloth"
+  },
+  "faults": [
+    {
+      "code": "LC-01",
+      "title": {
+        "en": "Cut edges show burrs",
+        "id": "Hasil potong berduri",
+        "de": "Schnittkanten haben Grat"
+      },
+      "instructionId": "lc-3015-slat"
+    },
+    {
+      "code": "LC-02",
+      "title": {
+        "en": "Sheet does not lie flat on the table",
+        "id": "Lembaran tidak rata di meja",
+        "de": "Blech liegt nicht plan auf"
+      },
+      "instructionId": "lc-3015-slat"
+    },
+    {
+      "code": "LC-03",
+      "title": {
+        "en": "Collision alarm of the cutting head",
+        "id": "Alarm tabrakan kepala potong",
+        "de": "Kollisionsalarm des Schneidkopfs"
+      },
+      "instructionId": "lc-3015-slat"
+    }
+  ],
+  "instructions": [
+    {
+      "formatVersion": 2,
+      "id": "lc-3015-slat",
+      "machineId": "lc-3015",
+      "category": "B",
+      "requiredLevel": 2,
+      "redLine": false,
+      "title": {
+        "en": "Replace a worn table slat",
+        "id": "Ganti bilah meja yang aus",
+        "de": "Verschlissene Tischlamelle wechseln"
+      },
+      "source": "builtin",
+      "review": "draft",
+      "author": "Jonas Weber",
+      "translationSimulated": false,
+      "placeholder": false,
+      "createdAt": "2026-12-07T22:16:56.878Z",
+      "steps": [
+        {
+          "id": "s1",
+          "part": "lc_plug",
+          "title": {
+            "en": "Switch off and pull the plug",
+            "id": "Matikan mesin dan cabut steker",
+            "de": "Ausschalten und Netzstecker ziehen"
+          },
+          "text": {
+            "en": "Switch the machine off at the main switch. Pull the mains plug and put it in the marked place.",
+            "id": "Matikan mesin di sakelar utama. Cabut steker listrik dan letakkan di tempat yang ditandai.",
+            "de": "Die Maschine am Hauptschalter ausschalten. Den Netzstecker ziehen und an der markierten Stelle ablegen."
+          },
+          "safety": {
+            "en": "Danger: laser radiation and high voltage. Never work on a machine that is still connected.",
+            "id": "Bahaya: radiasi laser dan tegangan tinggi. Jangan bekerja pada mesin yang masih terhubung.",
+            "de": "Gefahr: Laserstrahlung und Hochspannung. Nie an der angeschlossenen Maschine arbeiten."
+          },
+          "lockout": true,
+          "camera": {
+            "position": [
+              1.755,
+              0.429,
+              1.373
+            ],
+            "target": [
+              1.375,
+              0.175,
+              0.68
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "lc_plug",
+              "position": [
+                1.45,
+                0.3,
+                0.51
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "lc_plug",
+              "position": [
+                1.3,
+                0.05,
+                0.85
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "part": "lc_cabinet",
+          "title": {
+            "en": "Check that the cabinet is dead",
+            "id": "Pastikan lemari listrik tidak bertegangan",
+            "de": "Schaltschrank auf Spannungsfreiheit prüfen"
+          },
+          "text": {
+            "en": "Measure at the terminals in the electrical cabinet with the meter. The display must show 0 V.",
+            "id": "Ukur terminal di lemari listrik dengan alat ukur. Layar harus menunjukkan 0 V.",
+            "de": "An den Klemmen im Schaltschrank mit dem Messgerät messen. Die Anzeige muss 0 V zeigen."
+          },
+          "safety": {
+            "en": "Danger: if the meter shows a voltage, stop and call your shift leader.",
+            "id": "Bahaya: jika alat ukur menunjukkan tegangan, berhenti dan panggil kepala shift.",
+            "de": "Gefahr: Zeigt das Messgerät eine Spannung, abbrechen und den Schichtleiter rufen."
+          },
+          "critical": true,
+          "camera": {
+            "position": [
+              2.339,
+              1.103,
+              1.503
+            ],
+            "target": [
+              1.484,
+              0.533,
+              -0.055
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": []
+        },
+        {
+          "id": "s3",
+          "part": "lc_door",
+          "title": {
+            "en": "Open both doors",
+            "id": "Buka kedua pintu",
+            "de": "Beide Türen öffnen"
+          },
+          "text": {
+            "en": "Unlock both doors of the cutting area and lift them off their rails. Put them aside.",
+            "id": "Buka kunci kedua pintu area potong dan angkat dari relnya. Letakkan di samping.",
+            "de": "Beide Türen des Schneidbereichs entriegeln und aus der Schiene heben. Zur Seite stellen."
+          },
+          "camera": {
+            "position": [
+              -0.1,
+              0.95,
+              1.9
+            ],
+            "target": [
+              -0.575,
+              0.551,
+              0.499
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "lc_door",
+              "position": [
+                -0.575,
+                0.551,
+                0.499
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "lc_door",
+              "position": [
+                -0.575,
+                1.55,
+                0.62
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 0,
+              "part": "lc_door_r",
+              "position": [
+                0.537,
+                0.551,
+                0.51
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "lc_door_r",
+              "position": [
+                0.537,
+                1.55,
+                0.62
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "part": "lc_gantry",
+          "title": {
+            "en": "Move the gantry to the end",
+            "id": "Pindahkan portal ke ujung",
+            "de": "Portal ans Ende fahren"
+          },
+          "text": {
+            "en": "Push the gantry by hand to the right end so it is out of the way.",
+            "id": "Dorong portal dengan tangan ke ujung kanan agar tidak menghalangi.",
+            "de": "Das Portal von Hand ans rechte Ende schieben, damit es nicht im Weg ist."
+          },
+          "safety": {
+            "en": "Warning: do not touch the cutting head. The nozzle can still be hot.",
+            "id": "Peringatan: jangan sentuh kepala potong. Nozel mungkin masih panas.",
+            "de": "Warnung: Den Schneidkopf nicht berühren. Die Düse kann noch heiß sein."
+          },
+          "camera": {
+            "position": [
+              1.25,
+              1.05,
+              1.5
+            ],
+            "target": [
+              0.807,
+              0.481,
+              0.009
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "lc_gantry",
+              "position": [
+                0.807,
+                0.481,
+                0.009
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "lc_gantry",
+              "position": [
+                1.12,
+                0.481,
+                0.009
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "part": "lc_slat",
+          "title": {
+            "en": "Lift out the worn slat",
+            "id": "Angkat bilah yang aus",
+            "de": "Verschlissene Lamelle herausheben"
+          },
+          "text": {
+            "en": "Lift the worn slat out of its slots. Wear gloves.",
+            "id": "Angkat bilah yang aus dari alurnya. Pakai sarung tangan.",
+            "de": "Die verschlissene Lamelle aus ihren Schlitzen heben. Handschuhe tragen."
+          },
+          "safety": {
+            "en": "Warning: the slat edges are sharp and there can be spatter.",
+            "id": "Peringatan: tepi bilah tajam dan bisa ada percikan logam.",
+            "de": "Warnung: Die Lamellenkanten sind scharf, es kann Schweißperlen geben."
+          },
+          "camera": {
+            "position": [
+              -0.35,
+              1.05,
+              1.45
+            ],
+            "target": [
+              -0.656,
+              0.345,
+              0.009
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "lc_slat",
+              "position": [
+                -0.656,
+                0.345,
+                0.009
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "lc_slat",
+              "position": [
+                -0.656,
+                0.9,
+                0.95
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "part": "lc_slat",
+          "title": {
+            "en": "Clean the slat seat",
+            "id": "Bersihkan dudukan bilah",
+            "de": "Lamellensitz reinigen"
+          },
+          "text": {
+            "en": "Wipe the slots and the area around them with a cloth. Remove any spatter that sticks.",
+            "id": "Lap alur dan sekitarnya dengan kain. Buang percikan logam yang menempel.",
+            "de": "Die Schlitze und die Umgebung mit einem Tuch abwischen. Angeklebte Schweißperlen entfernen."
+          },
+          "critical": true,
+          "camera": {
+            "position": [
+              -0.35,
+              1.05,
+              1.45
+            ],
+            "target": [
+              -0.656,
+              0.345,
+              0.009
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": []
+        },
+        {
+          "id": "s7",
+          "part": "lc_slat",
+          "title": {
+            "en": "Fit the new slat",
+            "id": "Pasang bilah baru",
+            "de": "Neue Lamelle einsetzen"
+          },
+          "text": {
+            "en": "Put the new slat in the slots. It must sit flat and at the same height as the others.",
+            "id": "Letakkan bilah baru di alurnya. Bilah harus rata dan sama tinggi dengan yang lain.",
+            "de": "Die neue Lamelle in die Schlitze setzen. Sie muss plan und auf gleicher Höhe wie die anderen liegen."
+          },
+          "camera": {
+            "position": [
+              -0.35,
+              1.05,
+              1.45
+            ],
+            "target": [
+              -0.656,
+              0.345,
+              0.009
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "lc_slat",
+              "position": [
+                -0.656,
+                0.9,
+                0.95
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "lc_slat",
+              "position": [
+                -0.656,
+                0.345,
+                0.009
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s8",
+          "part": "lc_gantry",
+          "title": {
+            "en": "Move the gantry back",
+            "id": "Kembalikan portal",
+            "de": "Portal zurückfahren"
+          },
+          "text": {
+            "en": "Push the gantry back to its start position.",
+            "id": "Dorong portal kembali ke posisi awal.",
+            "de": "Das Portal wieder in die Startposition schieben."
+          },
+          "camera": {
+            "position": [
+              1.25,
+              1.05,
+              1.5
+            ],
+            "target": [
+              0.807,
+              0.481,
+              0.009
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "lc_gantry",
+              "position": [
+                1.12,
+                0.481,
+                0.009
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "lc_gantry",
+              "position": [
+                0.807,
+                0.481,
+                0.009
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s9",
+          "part": "lc_door",
+          "title": {
+            "en": "Hang the doors, plug in and test cut",
+            "id": "Pasang pintu, colok steker, uji potong",
+            "de": "Türen einhängen, Stecker stecken, Probeschnitt"
+          },
+          "text": {
+            "en": "Hang both doors back in and plug the machine in. Run one test cut with the doors closed.",
+            "id": "Gantung kembali kedua pintu dan colok steker. Lakukan satu uji potong dengan pintu tertutup.",
+            "de": "Beide Türen wieder einhängen und die Maschine einstecken. Einen Probeschnitt bei geschlossenen Türen fahren."
+          },
+          "safety": {
+            "en": "Warning: keep the doors closed during the test cut.",
+            "id": "Peringatan: pintu harus tertutup selama uji potong.",
+            "de": "Warnung: Die Türen müssen beim Probeschnitt geschlossen sein."
+          },
+          "critical": true,
+          "camera": {
+            "position": [
+              -0.1,
+              0.95,
+              1.9
+            ],
+            "target": [
+              -0.575,
+              0.551,
+              0.499
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "lc_door",
+              "position": [
+                -0.575,
+                1.55,
+                0.62
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "lc_door",
+              "position": [
+                -0.575,
+                0.551,
+                0.499
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 0,
+              "part": "lc_door_r",
+              "position": [
+                0.537,
+                1.55,
+                0.62
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "lc_door_r",
+              "position": [
+                0.537,
+                0.551,
+                0.51
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 0,
+              "part": "lc_plug",
+              "position": [
+                1.3,
+                0.05,
+                0.85
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "lc_plug",
+              "position": [
+                1.45,
+                0.3,
+                0.51
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "src": "models/lc-3015-cabinet.glb?v=d6438731",
+      "bytes": 247828
+    },
+    {
+      "src": "models/lc-3015-door-r.glb?v=da698121",
+      "bytes": 33392
+    },
+    {
+      "src": "models/lc-3015-door.glb?v=7cf7bb25",
+      "bytes": 341296
+    },
+    {
+      "src": "models/lc-3015-gantry.glb?v=13c8681a",
+      "bytes": 365324
+    },
+    {
+      "src": "models/lc-3015-pendant.glb?v=23424a53",
+      "bytes": 265700
+    },
+    {
+      "src": "models/lc-3015-slat.glb?v=2def64aa",
+      "bytes": 16036
+    },
+    {
+      "src": "models/lc-3015.glb?v=cd97bbb9",
+      "bytes": 2315180
+    }
+  ]
+}

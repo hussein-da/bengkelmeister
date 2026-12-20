@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: If you refer to this project, please cite it as below.
+type: software
+title: BengkelMeister
+abstract: >-
+  Progressive web app that turns the know-how of German service masters into
+  step-by-step 3D and VR guides for technicians in Indonesia.
+version: 13.2.0
+date-released: 2026-12-20
+license: MIT
+repository-code: https://github.com/hussein-da/bengkelmeister
+authors:
+  - family-names: Sentürk
+    given-names: Rukiye
+    affiliation: Hochschule Ruhr West
+  - family-names: Adi
+    given-names: Yudhi Nugroho
+    affiliation: Telkom University
+  - family-names: Daoud
+    given-names: Hussein
+    affiliation: Hochschule Ruhr West
+  - family-names: Zada
+    given-names: Muhammad Farrell Alaric
+    affiliation: Telkom University
+  - family-names: Yassin
+    given-names: Bako
+    affiliation: Hochschule Ruhr West
+keywords:
+  - maintenance
+  - knowledge management
+  - WebXR
+  - progressive web app
+  - Indonesia

@@ -1,0 +1,4 @@
+symptom_id,symptom_en,symptom_de,cause,what_the_mechanic_does,step
+Mesin tidak mau menyala dengan starter listrik,Engine does not start with the electric starter,Motor startet nicht mit dem E-Starter,Weak battery,Replace the starter battery,5
+Starter berputar lemah,Starter turns slowly,Anlasser dreht schwach,Old battery,Replace the starter battery,5
+Lampu pengisian tidak menyala,Charging light does not come on,Ladekontrollleuchte leuchtet nicht,Loose cable clamp,Replace the starter battery,8

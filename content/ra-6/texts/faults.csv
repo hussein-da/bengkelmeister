@@ -1,0 +1,4 @@
+symptom_id,symptom_en,symptom_de,cause,what_the_mechanic_does,step
+Gripper tidak menutup,Gripper does not close,Greifer schließt nicht,Worn gripper or loose cable,Replace the gripper,7
+Gripper bergerak tersendat,Gripper moves jerkily,Greifer bewegt sich ruckartig,Dirty adapter contacts,Replace the gripper,6
+Pesan kesalahan alat di layar,Tool error message on the display,Werkzeugfehler auf dem Display,Loose tool cable,Replace the gripper,3

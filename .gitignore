@@ -1,0 +1,35 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-server/
+dev-dist/
+.tmp/
+.probelauf/
+*.local
+
+# Secrets never belong in this repository
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Results written by the local server (DATA_DIR)
+/data/
+
+# Internal material that stays out of the public repository
+/docs/
+/lernen/
+
+# Raw scans, photos and videos. Only the reduced assets in public/ are committed
+/content/raw/
+/content/*/scan/
+/content/*/photos/
+/content/*/video/
+/public/models/test-*.glb
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

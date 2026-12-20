@@ -1,0 +1,371 @@
+{
+  "_hinweis": "Pflegt das Team. Positionen in Metern, y nach oben, vorne ist +z. Die Mitten der Teile stammen aus scripts/split-model.mjs (siehe split.json). Danach: node scripts/import-content.mjs ra-6. extraInstructions: weitere Anleitungen derselben Maschine, je eine Tabelle in texts/ (Haltebremse, Kategorie C, Entscheidung 08.12.).",
+  "id": "ra-6",
+  "serial": "RA6-2024-00231",
+  "faultPrefix": "RA",
+  "name": {
+    "en": "RA-6",
+    "id": "RA-6",
+    "de": "RA-6"
+  },
+  "type": {
+    "en": "6-axis industrial robot",
+    "id": "Robot industri 6 sumbu",
+    "de": "Sechsachsiger Industrieroboter"
+  },
+  "modelOptions": {
+    "lit": true,
+    "maxMetal": 0.3
+  },
+  "instruction": {
+    "id": "ra-6-gripper",
+    "title": {
+      "en": "Replace the gripper",
+      "id": "Ganti gripper (penjepit)",
+      "de": "Greifer wechseln"
+    },
+    "category": "B",
+    "requiredLevel": 2,
+    "redLine": false
+  },
+  "backdrop": {
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotationY": 0,
+    "scale": 1
+  },
+  "partNames": {
+    "plug": "ra_plug",
+    "steker": "ra_plug",
+    "shoulder": "ra_shoulder",
+    "upper-arm": "ra_upper_arm",
+    "elbow": "ra_elbow",
+    "forearm": "ra_forearm",
+    "wrist": "ra_wrist",
+    "cable": "ra_cable",
+    "adapter": "ra_adapter",
+    "body": "ra_body",
+    "fingers": "ra_fingers"
+  },
+  "parts": {
+    "ra_plug": {
+      "position": [
+        -0.62,
+        0.05,
+        0.3
+      ],
+      "camera": {
+        "position": [
+          -0.18,
+          0.4,
+          1.18
+        ],
+        "target": [
+          -0.61,
+          0.05,
+          0.46
+        ]
+      }
+    },
+    "ra_shoulder": {
+      "position": [
+        -0.077,
+        0.436,
+        0.146
+      ],
+      "camera": {
+        "position": [
+          0.508,
+          0.826,
+          1.212
+        ],
+        "target": [
+          -0.077,
+          0.436,
+          0.146
+        ]
+      }
+    },
+    "ra_upper_arm": {
+      "position": [
+        0.119,
+        0.871,
+        -0.399
+      ],
+      "camera": {
+        "position": [
+          1.109,
+          1.531,
+          1.405
+        ],
+        "target": [
+          0.119,
+          0.871,
+          -0.399
+        ]
+      }
+    },
+    "ra_elbow": {
+      "position": [
+        -0.289,
+        1.161,
+        -0.057
+      ],
+      "camera": {
+        "position": [
+          0.431,
+          1.641,
+          1.255
+        ],
+        "target": [
+          -0.289,
+          1.161,
+          -0.057
+        ]
+      }
+    },
+    "ra_forearm": {
+      "position": [
+        -0.251,
+        0.936,
+        0.228
+      ],
+      "camera": {
+        "position": [
+          0.379,
+          1.356,
+          1.376
+        ],
+        "target": [
+          -0.251,
+          0.936,
+          0.228
+        ]
+      }
+    },
+    "ra_wrist": {
+      "position": [
+        -0.087,
+        0.877,
+        0.371
+      ],
+      "camera": {
+        "position": [
+          0.273,
+          1.117,
+          1.027
+        ],
+        "target": [
+          -0.087,
+          0.877,
+          0.371
+        ]
+      }
+    },
+    "ra_cable": {
+      "position": [
+        0.083,
+        0.987,
+        0.455
+      ],
+      "camera": {
+        "position": [
+          0.443,
+          1.227,
+          1.111
+        ],
+        "target": [
+          0.083,
+          0.987,
+          0.455
+        ]
+      }
+    },
+    "ra_adapter": {
+      "position": [
+        0.063,
+        0.88,
+        0.485
+      ],
+      "camera": {
+        "position": [
+          0.378,
+          1.09,
+          1.059
+        ],
+        "target": [
+          0.063,
+          0.88,
+          0.485
+        ]
+      }
+    },
+    "ra_body": {
+      "position": [
+        0.199,
+        0.88,
+        0.589
+      ],
+      "camera": {
+        "position": [
+          0.604,
+          1.15,
+          1.327
+        ],
+        "target": [
+          0.199,
+          0.88,
+          0.589
+        ]
+      }
+    },
+    "ra_fingers": {
+      "position": [
+        0.404,
+        0.88,
+        0.758
+      ],
+      "camera": {
+        "position": [
+          0.854,
+          1.18,
+          1.578
+        ],
+        "target": [
+          0.404,
+          0.88,
+          0.758
+        ]
+      }
+    }
+  },
+  "lockout": {
+    "plugTarget": [
+      -0.6,
+      0.05,
+      0.62
+    ]
+  },
+  "moves": {
+    "1": [
+      {
+        "part": "ra_plug",
+        "to": [
+          -0.6,
+          0.05,
+          0.62
+        ]
+      }
+    ],
+    "3": [
+      {
+        "part": "ra_cable",
+        "to": [
+          -0.3,
+          1.0,
+          0.95
+        ]
+      }
+    ],
+    "5": [
+      {
+        "part": "ra_body",
+        "to": [
+          0.55,
+          0.3,
+          0.87
+        ]
+      },
+      {
+        "part": "ra_fingers",
+        "to": [
+          0.95,
+          0.3,
+          1.2
+        ]
+      }
+    ],
+    "7": [
+      {
+        "part": "ra_body",
+        "home": true
+      },
+      {
+        "part": "ra_fingers",
+        "home": true
+      }
+    ],
+    "9": [
+      {
+        "part": "ra_cable",
+        "home": true
+      },
+      {
+        "part": "ra_plug",
+        "home": true
+      }
+    ]
+  },
+  "tools": {
+    "2": "meter",
+    "4": "hex_key",
+    "6": "cloth",
+    "8": "hex_key"
+  },
+  "extraInstructions": [
+    {
+      "id": "ra-6-brake",
+      "title": {
+        "en": "Replace the holding brake of axis 2",
+        "id": "Ganti rem penahan sumbu 2",
+        "de": "Haltebremse der Achse 2 tauschen"
+      },
+      "category": "C",
+      "requiredLevel": 3,
+      "redLine": false,
+      "steps": "steps-brake.csv",
+      "moves": {
+        "1": [
+          {
+            "part": "ra_plug",
+            "to": [
+              -0.6,
+              0.05,
+              0.62
+            ]
+          }
+        ],
+        "6": [
+          {
+            "part": "ra_shoulder",
+            "to": [
+              -0.077,
+              0.436,
+              0.45
+            ]
+          }
+        ],
+        "7": [
+          {
+            "part": "ra_shoulder",
+            "home": true
+          }
+        ],
+        "9": [
+          {
+            "part": "ra_plug",
+            "home": true
+          }
+        ]
+      },
+      "tools": {
+        "3": "meter",
+        "4": "hex_key",
+        "8": "hex_key"
+      }
+    }
+  ]
+}

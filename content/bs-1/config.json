@@ -1,0 +1,301 @@
+{
+  "_hinweis": "Pflegt das Team. Positionen in Metern, y nach oben, vorne ist +z. Die Mitten der Teile stammen aus scripts/split-model.mjs (siehe split.json). Danach: node scripts/import-content.mjs bs-1. extraInstructions: Motorschütz tauschen (Kategorie C mit Kontrolle, Entscheidung 09.12.), Tabelle texts/steps-contactor.csv.",
+  "id": "bs-1",
+  "serial": "BS1-2021-00088",
+  "name": {
+    "en": "BS-1 (Workshop Bandung)",
+    "id": "BS-1 (Bengkel Bandung)",
+    "de": "BS-1 (Werkstatt Bandung)"
+  },
+  "type": {
+    "en": "Coil-fed sheet metal line",
+    "id": "Lini pelat logam dengan gulungan (coil)",
+    "de": "Blechlinie mit Coil-Einzug"
+  },
+  "modelOptions": {
+    "lit": true,
+    "maxMetal": 0.3,
+    "partTexture": 768
+  },
+  "instruction": {
+    "id": "bs-1-belt",
+    "title": {
+      "en": "Replace the drive belt",
+      "id": "Ganti sabuk penggerak",
+      "de": "Antriebsriemen wechseln"
+    },
+    "category": "B",
+    "requiredLevel": 2,
+    "redLine": false
+  },
+  "backdrop": {
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotationY": 0,
+    "scale": 1
+  },
+  "partNames": {
+    "plug": "bs_plug",
+    "steker": "bs_plug",
+    "cover": "bs_cover",
+    "pintu": "bs_cover",
+    "belt": "bs_ptfe_belt",
+    "sabuk": "bs_ptfe_belt",
+    "motor": "bs_heater",
+    "fan": "bs_cooler",
+    "kipas": "bs_cooler",
+    "feeder": "bs_conveyor",
+    "cabinet": "bs_controller",
+    "panel": "bs_controller"
+  },
+  "parts": {
+    "bs_plug": {
+      "position": [
+        0.633,
+        0.156,
+        0.822
+      ],
+      "camera": {
+        "position": [
+          0.386,
+          0.63,
+          1.446
+        ],
+        "target": [
+          0.707,
+          0.103,
+          0.996
+        ]
+      }
+    },
+    "bs_cover": {
+      "position": [
+        0.758,
+        0.587,
+        0.962
+      ],
+      "camera": {
+        "position": [
+          1.433,
+          1.037,
+          2.192
+        ],
+        "target": [
+          0.758,
+          0.587,
+          0.962
+        ]
+      }
+    },
+    "bs_ptfe_belt": {
+      "position": [
+        -0.262,
+        0.525,
+        0.743
+      ],
+      "camera": {
+        "position": [
+          0.458,
+          1.005,
+          2.055
+        ],
+        "target": [
+          -0.262,
+          0.525,
+          0.743
+        ]
+      }
+    },
+    "bs_heater": {
+      "position": [
+        0.246,
+        0.203,
+        1.058
+      ],
+      "camera": {
+        "position": [
+          0.741,
+          0.533,
+          1.96
+        ],
+        "target": [
+          0.246,
+          0.203,
+          1.058
+        ]
+      }
+    },
+    "bs_cooler": {
+      "position": [
+        0.246,
+        0.182,
+        1.386
+      ],
+      "camera": {
+        "position": [
+          0.606,
+          0.422,
+          2.042
+        ],
+        "target": [
+          0.246,
+          0.182,
+          1.386
+        ]
+      }
+    },
+    "bs_conveyor": {
+      "position": [
+        0.24,
+        0.505,
+        -0.104
+      ],
+      "camera": {
+        "position": [
+          -0.45,
+          1.05,
+          0.95
+        ],
+        "target": [
+          0.24,
+          0.505,
+          -0.104
+        ]
+      }
+    },
+    "bs_controller": {
+      "position": [
+        0.886,
+        0.605,
+        0.814
+      ],
+      "camera": {
+        "position": [
+          1.606,
+          1.085,
+          2.126
+        ],
+        "target": [
+          0.886,
+          0.605,
+          0.814
+        ]
+      }
+    }
+  },
+  "lockout": {
+    "plugTarget": [
+      0.78,
+      0.05,
+      1.17
+    ]
+  },
+  "moves": {
+    "1": [
+      {
+        "part": "bs_plug",
+        "to": [
+          0.78,
+          0.05,
+          1.17
+        ]
+      }
+    ],
+    "2": [
+      {
+        "part": "bs_cover",
+        "to": [
+          1.35,
+          0.6,
+          1.35
+        ]
+      }
+    ],
+    "5": [
+      {
+        "part": "bs_ptfe_belt",
+        "to": [
+          -0.262,
+          0.525,
+          1.55
+        ]
+      }
+    ],
+    "7": [
+      {
+        "part": "bs_ptfe_belt",
+        "home": true
+      }
+    ],
+    "9": [
+      {
+        "part": "bs_cover",
+        "home": true
+      },
+      {
+        "part": "bs_plug",
+        "home": true
+      }
+    ]
+  },
+  "tools": {
+    "3": "meter",
+    "4": "hex_key",
+    "6": "cloth",
+    "8": "hex_key"
+  },
+  "extraInstructions": [
+    {
+      "id": "bs-1-contactor",
+      "title": {
+        "en": "Replace the motor contactor in the cabinet",
+        "id": "Ganti kontaktor motor di panel",
+        "de": "Motorschütz im Schaltschrank tauschen"
+      },
+      "category": "C",
+      "requiredLevel": 3,
+      "redLine": false,
+      "steps": "steps-contactor.csv",
+      "moves": {
+        "1": [
+          {
+            "part": "bs_plug",
+            "to": [
+              0.78,
+              0.05,
+              1.17
+            ]
+          }
+        ],
+        "2": [
+          {
+            "part": "bs_cover",
+            "to": [
+              1.35,
+              0.6,
+              1.35
+            ]
+          }
+        ],
+        "8": [
+          {
+            "part": "bs_cover",
+            "home": true
+          }
+        ],
+        "9": [
+          {
+            "part": "bs_plug",
+            "home": true
+          }
+        ]
+      },
+      "tools": {
+        "3": "meter"
+      }
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "_hinweis": "Aufgaben für den Testmodus (?test=T1-03). Ohne Code änderbar: Datei bearbeiten, committen, pushen. id: Kleinbuchstaben, Ziffern, Bindestrich. start: Seite beim Start der Aufgabe. role: technician, partner, master oder manufacturer. lang: en, id oder de. Die indonesischen Texte sind KI-Übersetzungen und müssen von Zada und Yudhi geprüft werden.",
+  "tests": {
+    "T1": {
+      "title": {
+        "en": "Test 1: workshop in Bandung, real machine BS-1",
+        "id": "Uji 1: bengkel di Bandung, mesin asli BS-1",
+        "de": "Test 1: Werkstatt in Bandung, echte Maschine BS-1"
+      },
+      "tasks": [
+        {
+          "id": "t1-scan",
+          "title": { "en": "Scan the QR code", "id": "Pindai kode QR", "de": "QR-Code scannen" },
+          "text": {
+            "en": "Scan the QR code on the machine with the phone camera and open the machine in the app.",
+            "id": "Pindai kode QR pada mesin dengan kamera ponsel dan buka mesin di aplikasi.",
+            "de": "Scannen Sie den QR-Code an der Maschine mit der Handykamera und öffnen Sie die Maschine in der App."
+          },
+          "start": "/",
+          "role": "technician",
+          "lang": "id"
+        },
+        {
+          "id": "t1-lockout",
+          "title": { "en": "Open the maintenance and do the lockout", "id": "Buka perawatan dan lakukan lockout", "de": "Wartung öffnen, Lockout" },
+          "text": {
+            "en": "Open the maintenance task. Secure the machine as the app says and take the lockout photo.",
+            "id": "Buka tugas perawatan. Amankan mesin sesuai petunjuk aplikasi dan ambil foto lockout.",
+            "de": "Öffnen Sie die Wartungsaufgabe. Sichern Sie die Maschine so, wie die App es sagt, und machen Sie das Lockout-Foto."
+          }
+        },
+        {
+          "id": "t1-steps",
+          "title": { "en": "Do all steps", "id": "Kerjakan semua langkah", "de": "Alle Schritte ausführen" },
+          "text": {
+            "en": "Do the maintenance step by step with the app. Take a photo where the app asks for proof.",
+            "id": "Lakukan perawatan langkah demi langkah dengan aplikasi. Ambil foto jika aplikasi meminta bukti.",
+            "de": "Führen Sie die Wartung Schritt für Schritt mit der App aus. Machen Sie ein Foto, wo die App einen Nachweis verlangt."
+          }
+        },
+        {
+          "id": "t1-failed",
+          "title": { "en": "A step does not work", "id": "Satu langkah tidak berhasil", "de": "Ein Schritt klappt nicht" },
+          "text": {
+            "en": "Imagine that the current step does not work. Tell the app and get help.",
+            "id": "Bayangkan langkah ini tidak berhasil. Beri tahu aplikasi dan minta bantuan.",
+            "de": "Stellen Sie sich vor, dieser Schritt klappt nicht. Melden Sie es in der App und holen Sie Hilfe."
+          }
+        },
+        {
+          "id": "t1-report",
+          "title": { "en": "Finish and field report", "id": "Selesaikan dan laporan lapangan", "de": "Abschließen und Feldbericht" },
+          "text": {
+            "en": "Finish the maintenance and answer the short field report.",
+            "id": "Selesaikan perawatan dan jawab laporan lapangan singkat.",
+            "de": "Schließen Sie die Wartung ab und beantworten Sie den kurzen Feldbericht."
+          }
+        }
+      ]
+    },
+    "T2": {
+      "title": {
+        "en": "Test 2: students online, VM-200",
+        "id": "Uji 2: mahasiswa daring, VM-200",
+        "de": "Test 2: Studierende online, VM-200"
+      },
+      "tasks": [
+        {
+          "id": "t2-e204",
+          "title": { "en": "E-204: first two steps", "id": "E-204: dua langkah pertama", "de": "E-204: erste zwei Schritte" },
+          "text": {
+            "en": "The VM-200 shows error E-204. Find the guide and do the first two steps.",
+            "id": "VM-200 menampilkan kode gangguan E-204. Temukan panduannya dan kerjakan dua langkah pertama.",
+            "de": "Die VM-200 zeigt den Fehler E-204. Finden Sie die Anleitung und erledigen Sie die ersten zwei Schritte."
+          },
+          "start": "/",
+          "role": "technician"
+        },
+        {
+          "id": "t2-help",
+          "title": { "en": "Step 3 does not work", "id": "Langkah 3 tidak berhasil", "de": "Schritt 3 klappt nicht" },
+          "text": {
+            "en": "Step 3 does not work. Get help.",
+            "id": "Langkah 3 tidak berhasil. Mintalah bantuan.",
+            "de": "Schritt 3 klappt nicht. Holen Sie Hilfe."
+          },
+          "role": "technician"
+        },
+        {
+          "id": "t2-cert",
+          "title": { "en": "Show the certificate", "id": "Tunjukkan sertifikat", "de": "Zertifikat zeigen" },
+          "text": {
+            "en": "Show your certificate to a new employer.",
+            "id": "Tunjukkan sertifikat Anda kepada pemberi kerja baru.",
+            "de": "Zeigen Sie Ihr Zertifikat einem neuen Arbeitgeber."
+          },
+          "start": "/",
+          "role": "technician"
+        },
+        {
+          "id": "t2-machine",
+          "title": { "en": "Add a machine model", "id": "Tambah model mesin", "de": "Maschinenmodell anlegen" },
+          "text": {
+            "en": "Add a new machine model and mark the replacement of the sealing-jaw heating element as category C.",
+            "id": "Tambahkan model mesin baru dan tandai penggantian elemen pemanas rahang segel sebagai kategori C.",
+            "de": "Legen Sie ein neues Maschinenmodell an und kennzeichnen Sie den Tausch des Heizelements der Siegelbacke als Kategorie C."
+          },
+          "start": "/portal/machines",
+          "role": "manufacturer",
+          "lang": "en"
+        },
+        {
+          "id": "t2-vr",
+          "title": { "en": "VR training (optional)", "id": "Pelatihan VR (opsional)", "de": "VR-Training (optional)" },
+          "text": {
+            "en": "Try the VR training: secure the machine, then do the first step. Without a headset with the mouse.",
+            "id": "Coba pelatihan VR: amankan mesin, lalu kerjakan langkah pertama. Tanpa headset dengan mouse.",
+            "de": "Probieren Sie das VR-Training: Maschine sichern, dann den ersten Schritt. Ohne Brille mit der Maus."
+          },
+          "start": "/training/vm-200-heating",
+          "role": "technician"
+        }
+      ]
+    }
+  }
+}

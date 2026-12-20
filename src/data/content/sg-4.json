@@ -1,0 +1,835 @@
+{
+  "_hinweis": "Erzeugt von scripts/import-content.mjs am 2026-12-07. Nicht von Hand pflegen, sondern content/sg-4/ ändern und neu importieren.",
+  "id": "sg-4",
+  "serial": "SG4-2023-00159",
+  "placeholder": false,
+  "name": {
+    "en": "SG-4000",
+    "id": "SG-4000",
+    "de": "SG-4000"
+  },
+  "type": {
+    "en": "Portable petrol generator",
+    "id": "Genset bensin portabel",
+    "de": "Tragbares Benzin-Stromaggregat"
+  },
+  "model": {
+    "src": "models/sg-4.glb?v=c4d06d8e",
+    "parts": {
+      "sg_battery": "models/sg-4-battery.glb?v=36ce6eef",
+      "sg_cable": "models/sg-4-cable.glb?v=c6bde3bc",
+      "sg_cover": "models/sg-4-cover.glb?v=877ec804",
+      "sg_panel": "models/sg-4-panel.glb?v=55f7f2a0",
+      "sg_pull_start": "models/sg-4-pull-start.glb?v=b0d6350e",
+      "sg_strap": "models/sg-4-strap.glb?v=8c28a163"
+    },
+    "bytes": 1203012
+  },
+  "backdrop": {
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotationY": 0,
+    "scale": 1
+  },
+  "parts": {
+    "sg_plug": {
+      "position": [
+        0.505,
+        0.624,
+        0.56
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          1.188,
+          0.777,
+          1.908
+        ],
+        "target": [
+          0.528,
+          0.337,
+          0.705
+        ]
+      }
+    },
+    "sg_battery": {
+      "position": [
+        0.305,
+        0.159,
+        0.388
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          0.71,
+          0.429,
+          1.126
+        ],
+        "target": [
+          0.305,
+          0.159,
+          0.388
+        ]
+      }
+    },
+    "sg_strap": {
+      "position": [
+        0.306,
+        0.189,
+        0.397
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          0.711,
+          0.459,
+          1.135
+        ],
+        "target": [
+          0.306,
+          0.189,
+          0.397
+        ]
+      }
+    },
+    "sg_cable": {
+      "position": [
+        0.51,
+        0.313,
+        0.414
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          0.915,
+          0.583,
+          1.152
+        ],
+        "target": [
+          0.51,
+          0.313,
+          0.414
+        ]
+      }
+    },
+    "sg_pull_start": {
+      "position": [
+        -0.491,
+        0.536,
+        0.522
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          -0.131,
+          0.776,
+          1.178
+        ],
+        "target": [
+          -0.491,
+          0.536,
+          0.522
+        ]
+      }
+    },
+    "sg_cover": {
+      "position": [
+        0.007,
+        0.939,
+        -0.054
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          0.817,
+          1.479,
+          1.422
+        ],
+        "target": [
+          0.007,
+          0.939,
+          -0.054
+        ]
+      }
+    },
+    "sg_panel": {
+      "position": [
+        0.013,
+        0.616,
+        0.412
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera": {
+        "position": [
+          0.733,
+          1.096,
+          1.724
+        ],
+        "target": [
+          0.013,
+          0.616,
+          0.412
+        ]
+      }
+    }
+  },
+  "lockout": {
+    "plugTarget": [
+      0.55,
+      0.05,
+      0.85
+    ]
+  },
+  "tools": {
+    "sg-4-battery/s2": "meter",
+    "sg-4-battery/s6": "cloth"
+  },
+  "faults": [
+    {
+      "code": "SG-01",
+      "title": {
+        "en": "Engine does not start with the electric starter",
+        "id": "Mesin tidak mau menyala dengan starter listrik",
+        "de": "Motor startet nicht mit dem E-Starter"
+      },
+      "instructionId": "sg-4-battery"
+    },
+    {
+      "code": "SG-02",
+      "title": {
+        "en": "Starter turns slowly",
+        "id": "Starter berputar lemah",
+        "de": "Anlasser dreht schwach"
+      },
+      "instructionId": "sg-4-battery"
+    },
+    {
+      "code": "SG-03",
+      "title": {
+        "en": "Charging light does not come on",
+        "id": "Lampu pengisian tidak menyala",
+        "de": "Ladekontrollleuchte leuchtet nicht"
+      },
+      "instructionId": "sg-4-battery"
+    }
+  ],
+  "instructions": [
+    {
+      "formatVersion": 2,
+      "id": "sg-4-battery",
+      "machineId": "sg-4",
+      "category": "B",
+      "requiredLevel": 2,
+      "redLine": false,
+      "title": {
+        "en": "Replace the starter battery",
+        "id": "Ganti aki starter",
+        "de": "Starterbatterie wechseln"
+      },
+      "source": "builtin",
+      "review": "draft",
+      "author": "Jonas Weber",
+      "translationSimulated": false,
+      "placeholder": false,
+      "createdAt": "2026-12-07T22:16:56.566Z",
+      "steps": [
+        {
+          "id": "s1",
+          "part": "sg_plug",
+          "title": {
+            "en": "Stop the engine and unplug the load",
+            "id": "Matikan mesin dan cabut alat listrik",
+            "de": "Motor ausschalten und Verbraucher abziehen"
+          },
+          "text": {
+            "en": "Switch the engine off and wait until it has stopped. Unplug all appliances from the sockets and put the plug in the marked place.",
+            "id": "Matikan mesin dan tunggu sampai berhenti. Cabut steker semua alat listrik dari stopkontak dan letakkan di tempat yang ditandai.",
+            "de": "Motor ausschalten und warten, bis er steht. Alle Geräte von den Steckdosen abziehen und den Stecker an der markierten Stelle ablegen."
+          },
+          "safety": {
+            "en": "Warning: never work while the engine is running or hot.",
+            "id": "Peringatan: jangan bekerja saat mesin menyala atau masih panas.",
+            "de": "Warnung: Nie bei laufendem oder heißem Motor arbeiten."
+          },
+          "lockout": true,
+          "camera": {
+            "position": [
+              1.188,
+              0.777,
+              1.908
+            ],
+            "target": [
+              0.528,
+              0.337,
+              0.705
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "sg_plug",
+              "position": [
+                0.505,
+                0.624,
+                0.56
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "sg_plug",
+              "position": [
+                0.55,
+                0.05,
+                0.85
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "part": "sg_panel",
+          "title": {
+            "en": "Check that the sockets are dead",
+            "id": "Pastikan stopkontak tidak bertegangan",
+            "de": "Steckdosen auf Spannungsfreiheit prüfen"
+          },
+          "text": {
+            "en": "Measure at a socket on the panel with the meter. The display must show 0 V.",
+            "id": "Ukur stopkontak di panel dengan alat ukur. Layar harus menunjukkan 0 V.",
+            "de": "An einer Steckdose am Bedienfeld mit dem Messgerät messen. Die Anzeige muss 0 V zeigen."
+          },
+          "safety": {
+            "en": "Danger: if the meter shows a voltage, stop and call your shift leader.",
+            "id": "Bahaya: jika alat ukur menunjukkan tegangan, berhenti dan panggil kepala shift.",
+            "de": "Gefahr: Zeigt das Messgerät eine Spannung, abbrechen und den Schichtleiter rufen."
+          },
+          "critical": true,
+          "camera": {
+            "position": [
+              0.733,
+              1.096,
+              1.724
+            ],
+            "target": [
+              0.013,
+              0.616,
+              0.412
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": []
+        },
+        {
+          "id": "s3",
+          "part": "sg_strap",
+          "title": {
+            "en": "Release the battery strap",
+            "id": "Lepas pengikat aki",
+            "de": "Batteriegurt lösen"
+          },
+          "text": {
+            "en": "Undo the strap that holds the battery in its tray.",
+            "id": "Lepas pengikat yang menahan aki di dudukannya.",
+            "de": "Den Gurt lösen, der die Batterie in der Halterung hält."
+          },
+          "camera": {
+            "position": [
+              0.711,
+              0.459,
+              1.135
+            ],
+            "target": [
+              0.306,
+              0.189,
+              0.397
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "sg_strap",
+              "position": [
+                0.306,
+                0.189,
+                0.397
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "sg_strap",
+              "position": [
+                0.9,
+                0.25,
+                0.95
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "part": "sg_cable",
+          "title": {
+            "en": "Disconnect the battery cables",
+            "id": "Lepas kabel aki",
+            "de": "Batteriekabel abklemmen"
+          },
+          "text": {
+            "en": "Take off the negative cable first, then the positive cable. Never let the cable ends touch.",
+            "id": "Lepas kabel negatif lebih dulu, lalu kabel positif. Jangan biarkan ujung kabel saling menyentuh.",
+            "de": "Zuerst das Minuskabel abnehmen, dann das Pluskabel. Die Kabelenden nie aneinanderhalten."
+          },
+          "safety": {
+            "en": "Danger: remove the negative cable first. A short circuit can cause burns.",
+            "id": "Bahaya: lepas kabel negatif lebih dulu. Korsleting dapat menyebabkan luka bakar.",
+            "de": "Gefahr: Zuerst das Minuskabel abklemmen. Ein Kurzschluss kann Verbrennungen verursachen."
+          },
+          "camera": {
+            "position": [
+              0.915,
+              0.583,
+              1.152
+            ],
+            "target": [
+              0.51,
+              0.313,
+              0.414
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "sg_cable",
+              "position": [
+                0.51,
+                0.313,
+                0.414
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "sg_cable",
+              "position": [
+                0.7,
+                0.7,
+                1
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "part": "sg_battery",
+          "title": {
+            "en": "Lift out the old battery",
+            "id": "Angkat aki lama",
+            "de": "Alte Batterie herausheben"
+          },
+          "text": {
+            "en": "Lift the old battery out of the tray and put it on the floor. Keep it upright.",
+            "id": "Angkat aki lama keluar dari dudukannya dan letakkan di lantai. Jangan dimiringkan.",
+            "de": "Die alte Batterie aus der Halterung heben und auf den Boden stellen. Aufrecht halten."
+          },
+          "camera": {
+            "position": [
+              0.71,
+              0.429,
+              1.126
+            ],
+            "target": [
+              0.305,
+              0.159,
+              0.388
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "sg_battery",
+              "position": [
+                0.305,
+                0.159,
+                0.388
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "sg_battery",
+              "position": [
+                0.3,
+                0.16,
+                1.05
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "part": "sg_battery",
+          "title": {
+            "en": "Clean the battery tray",
+            "id": "Bersihkan dudukan aki",
+            "de": "Batteriefach reinigen"
+          },
+          "text": {
+            "en": "Wipe the tray and the cable terminals with a dry cloth. Check for rust and leaked liquid.",
+            "id": "Lap dudukan dan kutub kabel dengan kain kering. Periksa karat dan cairan yang bocor.",
+            "de": "Fach und Kabelklemmen mit einem trockenen Tuch abwischen. Auf Rost und ausgelaufene Flüssigkeit prüfen."
+          },
+          "critical": true,
+          "camera": {
+            "position": [
+              0.71,
+              0.429,
+              1.126
+            ],
+            "target": [
+              0.305,
+              0.159,
+              0.388
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": []
+        },
+        {
+          "id": "s7",
+          "part": "sg_battery",
+          "title": {
+            "en": "Insert the new battery",
+            "id": "Pasang aki baru",
+            "de": "Neue Batterie einsetzen"
+          },
+          "text": {
+            "en": "Put the new battery in the tray. The plus and minus terminals must match the markings.",
+            "id": "Letakkan aki baru di dudukannya. Kutub plus dan minus harus sesuai dengan tanda.",
+            "de": "Die neue Batterie in das Fach setzen. Plus- und Minuspol müssen zu den Markierungen passen."
+          },
+          "camera": {
+            "position": [
+              0.71,
+              0.429,
+              1.126
+            ],
+            "target": [
+              0.305,
+              0.159,
+              0.388
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "sg_battery",
+              "position": [
+                0.3,
+                0.16,
+                1.05
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "sg_battery",
+              "position": [
+                0.305,
+                0.159,
+                0.388
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s8",
+          "part": "sg_cable",
+          "title": {
+            "en": "Connect the battery cables",
+            "id": "Pasang kabel aki",
+            "de": "Batteriekabel anschließen"
+          },
+          "text": {
+            "en": "Fit the positive cable first, then the negative cable. Tighten both clamps.",
+            "id": "Pasang kabel positif lebih dulu, lalu kabel negatif. Kencangkan kedua klem.",
+            "de": "Zuerst das Pluskabel anklemmen, dann das Minuskabel. Beide Klemmen festziehen."
+          },
+          "safety": {
+            "en": "Notice: connect the positive cable first.",
+            "id": "Perhatian: kabel positif dipasang lebih dulu.",
+            "de": "Hinweis: Zuerst das Pluskabel anschließen."
+          },
+          "camera": {
+            "position": [
+              0.915,
+              0.583,
+              1.152
+            ],
+            "target": [
+              0.51,
+              0.313,
+              0.414
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "sg_cable",
+              "position": [
+                0.7,
+                0.7,
+                1
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "sg_cable",
+              "position": [
+                0.51,
+                0.313,
+                0.414
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s9",
+          "part": "sg_strap",
+          "title": {
+            "en": "Fit the strap, plug in and test start",
+            "id": "Pasang pengikat, colokkan alat, uji start",
+            "de": "Gurt anbringen, Verbraucher anschließen, Teststart"
+          },
+          "text": {
+            "en": "Fit the battery strap. Plug the appliances back in, start the engine and check the charging light.",
+            "id": "Pasang pengikat aki. Colok kembali alat listrik, lalu nyalakan mesin dan periksa lampu pengisian.",
+            "de": "Den Batteriegurt anbringen. Die Geräte wieder einstecken, den Motor starten und die Ladekontrollleuchte prüfen."
+          },
+          "safety": {
+            "en": "Warning: keep hands away from rotating parts while the engine runs.",
+            "id": "Peringatan: jauhkan tangan dari bagian yang berputar saat mesin menyala.",
+            "de": "Warnung: Bei laufendem Motor Hände von drehenden Teilen fernhalten."
+          },
+          "critical": true,
+          "camera": {
+            "position": [
+              0.711,
+              0.459,
+              1.135
+            ],
+            "target": [
+              0.306,
+              0.189,
+              0.397
+            ]
+          },
+          "durationMs": 2000,
+          "transforms": [
+            {
+              "t": 0,
+              "part": "sg_strap",
+              "position": [
+                0.9,
+                0.25,
+                0.95
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "sg_strap",
+              "position": [
+                0.306,
+                0.189,
+                0.397
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 0,
+              "part": "sg_plug",
+              "position": [
+                0.55,
+                0.05,
+                0.85
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "t": 1600,
+              "part": "sg_plug",
+              "position": [
+                0.505,
+                0.624,
+                0.56
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "src": "models/sg-4-battery.glb?v=36ce6eef",
+      "bytes": 296224
+    },
+    {
+      "src": "models/sg-4-cable.glb?v=c6bde3bc",
+      "bytes": 299568
+    },
+    {
+      "src": "models/sg-4-cover.glb?v=877ec804",
+      "bytes": 309952
+    },
+    {
+      "src": "models/sg-4-panel.glb?v=55f7f2a0",
+      "bytes": 341544
+    },
+    {
+      "src": "models/sg-4-pull-start.glb?v=b0d6350e",
+      "bytes": 296944
+    },
+    {
+      "src": "models/sg-4-strap.glb?v=8c28a163",
+      "bytes": 302708
+    },
+    {
+      "src": "models/sg-4.glb?v=c4d06d8e",
+      "bytes": 1203012
+    }
+  ]
+}

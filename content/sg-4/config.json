@@ -1,0 +1,261 @@
+{
+  "_hinweis": "Pflegt das Team. Positionen in Metern, y nach oben, vorne ist +z. Die Mitten der Teile stammen aus scripts/split-model.mjs (siehe split.json). Danach: node scripts/import-content.mjs sg-4",
+  "id": "sg-4",
+  "serial": "SG4-2023-00159",
+  "faultPrefix": "SG",
+  "name": {
+    "en": "SG-4000",
+    "id": "SG-4000",
+    "de": "SG-4000"
+  },
+  "type": {
+    "en": "Portable petrol generator",
+    "id": "Genset bensin portabel",
+    "de": "Tragbares Benzin-Stromaggregat"
+  },
+  "modelOptions": {
+    "lit": true,
+    "maxMetal": 0.3
+  },
+  "instruction": {
+    "id": "sg-4-battery",
+    "title": {
+      "en": "Replace the starter battery",
+      "id": "Ganti aki starter",
+      "de": "Starterbatterie wechseln"
+    },
+    "category": "B",
+    "requiredLevel": 2,
+    "redLine": false
+  },
+  "backdrop": {
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotationY": 0,
+    "scale": 1
+  },
+  "partNames": {
+    "plug": "sg_plug",
+    "steker": "sg_plug",
+    "battery": "sg_battery",
+    "aki": "sg_battery",
+    "strap": "sg_strap",
+    "cable": "sg_cable",
+    "pull-start": "sg_pull_start",
+    "cover": "sg_cover",
+    "panel": "sg_panel"
+  },
+  "parts": {
+    "sg_plug": {
+      "position": [
+        0.505,
+        0.624,
+        0.56
+      ],
+      "camera": {
+        "position": [
+          1.188,
+          0.777,
+          1.908
+        ],
+        "target": [
+          0.528,
+          0.337,
+          0.705
+        ]
+      }
+    },
+    "sg_battery": {
+      "position": [
+        0.305,
+        0.159,
+        0.388
+      ],
+      "camera": {
+        "position": [
+          0.71,
+          0.429,
+          1.126
+        ],
+        "target": [
+          0.305,
+          0.159,
+          0.388
+        ]
+      }
+    },
+    "sg_strap": {
+      "position": [
+        0.306,
+        0.189,
+        0.397
+      ],
+      "camera": {
+        "position": [
+          0.711,
+          0.459,
+          1.135
+        ],
+        "target": [
+          0.306,
+          0.189,
+          0.397
+        ]
+      }
+    },
+    "sg_cable": {
+      "position": [
+        0.51,
+        0.313,
+        0.414
+      ],
+      "camera": {
+        "position": [
+          0.915,
+          0.583,
+          1.152
+        ],
+        "target": [
+          0.51,
+          0.313,
+          0.414
+        ]
+      }
+    },
+    "sg_pull_start": {
+      "position": [
+        -0.491,
+        0.536,
+        0.522
+      ],
+      "camera": {
+        "position": [
+          -0.131,
+          0.776,
+          1.178
+        ],
+        "target": [
+          -0.491,
+          0.536,
+          0.522
+        ]
+      }
+    },
+    "sg_cover": {
+      "position": [
+        0.007,
+        0.939,
+        -0.054
+      ],
+      "camera": {
+        "position": [
+          0.817,
+          1.479,
+          1.422
+        ],
+        "target": [
+          0.007,
+          0.939,
+          -0.054
+        ]
+      }
+    },
+    "sg_panel": {
+      "position": [
+        0.013,
+        0.616,
+        0.412
+      ],
+      "camera": {
+        "position": [
+          0.733,
+          1.096,
+          1.724
+        ],
+        "target": [
+          0.013,
+          0.616,
+          0.412
+        ]
+      }
+    }
+  },
+  "lockout": {
+    "plugTarget": [
+      0.55,
+      0.05,
+      0.85
+    ]
+  },
+  "moves": {
+    "1": [
+      {
+        "part": "sg_plug",
+        "to": [
+          0.55,
+          0.05,
+          0.85
+        ]
+      }
+    ],
+    "3": [
+      {
+        "part": "sg_strap",
+        "to": [
+          0.9,
+          0.25,
+          0.95
+        ]
+      }
+    ],
+    "4": [
+      {
+        "part": "sg_cable",
+        "to": [
+          0.7,
+          0.7,
+          1.0
+        ]
+      }
+    ],
+    "5": [
+      {
+        "part": "sg_battery",
+        "to": [
+          0.3,
+          0.16,
+          1.05
+        ]
+      }
+    ],
+    "7": [
+      {
+        "part": "sg_battery",
+        "home": true
+      }
+    ],
+    "8": [
+      {
+        "part": "sg_cable",
+        "home": true
+      }
+    ],
+    "9": [
+      {
+        "part": "sg_strap",
+        "home": true
+      },
+      {
+        "part": "sg_plug",
+        "home": true
+      }
+    ]
+  },
+  "tools": {
+    "2": "meter",
+    "6": "cloth"
+  }
+}

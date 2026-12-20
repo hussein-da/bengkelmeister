@@ -1,0 +1,41 @@
+{
+  "model": "eleven_multilingual_v2",
+  "format": "mp3_44100_128",
+  "voices": {
+    "de": "TUKJhQmz3RPYBNAgC5A1",
+    "en": "fIoDqeVKE9jI9AGvEvZU",
+    "id": "bvoKdSoBkSjtJDcw8Bk8"
+  },
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0,
+    "use_speaker_boost": true,
+    "speed": 0.95
+  },
+  "say": {
+    "all": {},
+    "de": {
+      "E-204": "E zwei null vier",
+      "0 V": "null Volt",
+      "5-mm-Innensechskantschlüssel": "Fünf-Millimeter-Innensechskantschlüssel",
+      "K3-Lizenz": "K-drei-Lizenz",
+      "K3": "K drei"
+    },
+    "en": {
+      "E-204": "E two oh four",
+      "0 V": "zero volts",
+      "5 mm": "five millimetre",
+      "K3": "K three"
+    },
+    "id": {
+      "E-204": "E dua nol empat",
+      "0 V": "nol volt",
+      "5 mm": "lima milimeter",
+      "K3": "K tiga",
+      "BS-1": "BS satu"
+    }
+  },
+  "_hinweis": "Stimmen: npm run voice -- --voices. Aussprache unter say: links Text wie in der App, rechts wie gesprochen. Nach Änderungen npm run voice (erzeugt nur Betroffenes neu).",
+  "_stimmen": "de: Helmut Clark (German Narration), en: CJ (Articulate & Educational), id: Yusuf (Knowledgeable and Calm), Voice Library, ausgewählt 08.12."
+}
